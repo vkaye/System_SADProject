@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Sta. Elena District Hospital</title>
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- SETTINGS CSS -->
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="date.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="icon" type="image/png" href="images/hospital-logo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="access-control.js"></script>
+    <script src="responsive.js"></script>
+    <link rel="stylesheet" href="dashboard_style.css">
+</head>
+
+<body>
+
+<!-- ==================================================
+     HOSPITAL HEADER
+================================================== -->
+
+<header class="hospital-header">
+
+    <div class="hospital-brand">
+
+        <img
+            src="images/hospital-logo.png"
+            onerror="this.style.display='none'"
+            alt="Sta. Elena District Hospital Logo"
+            class="hospital-logo"
+        >
+
+        <div class="hospital-title">
+            <h1>Sta. Elena District Hospital</h1>
+            <p>Digital Inventory Management System</p>
+        </div>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <div class="profile">
+            <div class="profile-picture">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="profile-information">
+                <strong id="profileName">—</strong>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     MAIN LAYOUT
+================================================== -->
+
+<div class="main-layout">
+
+
+    <!-- ==================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+        <!-- MAIN -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">MAIN</div>
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="inventory.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Inventory</span>
+            </a>
+        </div>
+
+        <!-- INVENTORY MANAGEMENT -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">INVENTORY MANAGEMENT</div>
+            <a href="stockout.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Stock Out</span>
+            </a>
+            <a href="expiring.html" class="sidebar-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Alerts</span>
+            </a>
+        </div>
+
+        <!-- MONITORING -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">MONITORING</div>
+            <a href="report.html" class="sidebar-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+
+        <!-- SYSTEM -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">SYSTEM</div>
+            <a href="myprofile.html" class="sidebar-link">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>My Profile</span>
+            </a>
+            <a href="user.html" class="sidebar-link admin-users-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="settings.html" class="sidebar-link active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+            <button class="logout-btn" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h2>Settings</h2>
+
+                <p>
+                    Configure inventory monitoring, alerts,
+                    barcode scanning, and system preferences.
+                </p>
+
+            </div>
+
+            <div class="page-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate">Loading...</span>
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             SETTINGS NAVIGATION
+        ================================================== -->
+
+        <div class="settings-layout">
+
+
+            <!-- SETTINGS MENU -->
+
+            <div class="settings-menu">
+
+                <button
+                    class="settings-tab active"
+                    onclick="showSection('inventorySettings', this)"
+                >
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    onclick="showSection('expirationSettings', this)"
+                >
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <span>Expiration</span>
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    data-only="inventory_manager"
+                    onclick="showSection('barcodeSettings', this)"
+                >
+                    <i class="fa-solid fa-barcode"></i>
+                    <span>Barcode Scanner</span>
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    onclick="showSection('notificationSettings', this)"
+                >
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Notifications</span>
+                </button>
+
+            </div>
+
+
+            <!-- ==================================================
+                 SETTINGS CONTENT
+            ================================================== -->
+
+            <div class="settings-content">
+
+
+                <!-- ==================================================
+                     INVENTORY SETTINGS
+                ================================================== -->
+
+                <section
+                    id="inventorySettings"
+                    class="settings-section active-section"
+                >
+
+                    <div class="settings-section-header">
+
+                        <div class="settings-section-icon">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Inventory Settings</h3>
+
+                            <p>
+                                Configure how stock levels are monitored.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Fast-moving Minimum Stock</h4>
+
+                                <p>
+                                    Medicines that are used up quickly. They are marked as low stock when the quantity goes below this number.
+                                </p>
+
+                            </div>
+
+                            <div class="setting-control">
+
+                                <input
+                                    type="number"
+                                    id="minimumStockFast"
+                                    value="100"
+                                    min="0"
+                                >
+
+                                <span>units</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Slow-moving Minimum Stock</h4>
+
+                                <p>
+                                    Medicines that are used slowly. They are marked as low stock when the quantity goes below this number.
+                                </p>
+
+                            </div>
+
+                            <div class="setting-control">
+
+                                <input
+                                    type="number"
+                                    id="minimumStockSlow"
+                                    value="30"
+                                    min="0"
+                                >
+
+                                <span>units</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Movement Check Period</h4>
+
+                                <p>
+                                    How many past days of stock out records are used to decide if a medicine is fast-moving or slow-moving.
+                                </p>
+
+                            </div>
+
+                            <div class="setting-control">
+
+                                <input
+                                    type="number"
+                                    id="movementDays"
+                                    value="90"
+                                    min="0"
+                                >
+
+                                <span>days</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Automatic Low Stock Alert</h4>
+
+                                <p>
+                                    Notify the inventory staff when stock
+                                    reaches the item's minimum level.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="lowStockAlert"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     EXPIRATION SETTINGS
+                ================================================== -->
+
+                <section
+                    id="expirationSettings"
+                    class="settings-section"
+                >
+
+                    <div class="settings-section-header">
+
+                        <div class="settings-section-icon">
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Expiration Monitoring</h3>
+
+                            <p>
+                                Configure how the system identifies
+                                medical supplies nearing expiration.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Critical Expiration Alert</h4>
+
+                                <p>
+                                    Items within this number of days
+                                    will receive a critical alert.
+                                </p>
+
+                            </div>
+
+                            <div class="setting-control">
+
+                                <input
+                                    type="number"
+                                    id="criticalDays"
+                                    value="7"
+                                    min="1"
+                                >
+
+                                <span>days</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Expiring Soon Alert</h4>
+
+                                <p>
+                                    Items within this number of days
+                                    will appear in expiration alerts.
+                                </p>
+
+                            </div>
+
+                            <div class="setting-control">
+
+                                <input
+                                    type="number"
+                                    id="expirationDays"
+                                    value="30"
+                                    min="1"
+                                >
+
+                                <span>days</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Expired Item Protection</h4>
+
+                                <p>
+                                    Prevent expired batches from being
+                                    issued from inventory.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="blockExpired"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Expiration Notifications</h4>
+
+                                <p>
+                                    Automatically notify inventory staff
+                                    about approaching expiration dates.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="expirationNotification"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     BARCODE SETTINGS
+                ================================================== -->
+
+                <section
+                    id="barcodeSettings"
+                    class="settings-section"
+                    data-only="inventory_manager"
+                >
+
+                    <div class="settings-section-header">
+
+                        <div class="settings-section-icon">
+                            <i class="fa-solid fa-barcode"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Barcode Scanner</h3>
+
+                            <p>
+                                Configure barcode scanning behavior.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Barcode Scanner</h4>
+
+                                <p>
+                                    Enable barcode scanning through
+                                    the phone camera.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="barcodeEnabled"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Scan Sound</h4>
+
+                                <p>
+                                    Play a sound after a successful scan.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="scanSound"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Vibration</h4>
+
+                                <p>
+                                    Vibrate the device after a successful scan.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="scanVibration"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Automatic Inventory Update</h4>
+
+                                <p>
+                                    Update the inventory record after
+                                    a successful barcode scan.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="autoUpdate"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div class="setting-info">
+
+                                <h4>Barcode Type</h4>
+
+                                <p>
+                                    Select the barcode format used by
+                                    your inventory items.
+                                </p>
+
+                            </div>
+
+                            <div class="setting-control">
+
+                                <select id="barcodeType">
+
+                                    <option value="CODE128">
+                                        Code 128
+                                    </option>
+
+                                    <option value="EAN13">
+                                        EAN-13
+                                    </option>
+
+                                    <option value="QR">
+                                        QR Code
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     NOTIFICATION SETTINGS
+                ================================================== -->
+
+                <section
+                    id="notificationSettings"
+                    class="settings-section"
+                >
+
+                    <div class="settings-section-header">
+
+                        <div class="settings-section-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Notifications</h3>
+
+                            <p>
+                                Choose which inventory events should
+                                generate system notifications.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+
+                        <div class="notification-option">
+
+                            <div>
+
+                                <h4>Low Stock</h4>
+
+                                <p>
+                                    Notify when an item's quantity
+                                    reaches its minimum level.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyLowStock"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="notification-option">
+
+                            <div>
+
+                                <h4>Out of Stock</h4>
+
+                                <p>
+                                    Notify when an item reaches zero quantity.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyOutStock"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="notification-option">
+
+                            <div>
+
+                                <h4>Expiring Soon</h4>
+
+                                <p>
+                                    Notify when a batch is approaching
+                                    its expiration date.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyExpiration"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     SAVE BUTTON
+                ================================================== -->
+
+                <div class="save-area">
+
+                    <button
+                        class="btn-cancel"
+                        onclick="resetSettings()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        class="btn-save"
+                        onclick="saveSettings()"
+                    >
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div
+                    id="saveMessage"
+                    class="save-message"
+                >
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <span>Settings saved successfully.</span>
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script src="settings.js"></script>
+
+<!-- CENTERED CONFIRM MODAL -->
+<div id="settingsConfirmModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:12px;width:min(380px,90%);box-shadow:0 15px 45px rgba(0,0,0,.25);overflow:hidden;">
+    <div style="padding:24px 24px 10px;">
+      <p id="settingsConfirmMsg" style="font-size:15px;color:#222;font-weight:500;margin:0;"></p>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;padding:12px 24px 20px;">
+      <button id="settingsConfirmCancel" style="background:#eef1ef;border:0;border-radius:7px;padding:9px 20px;cursor:pointer;font-size:13px;color:#444;">Cancel</button>
+      <button id="settingsConfirmOk" style="background:#087a3d;border:0;border-radius:7px;padding:9px 20px;cursor:pointer;font-size:13px;color:white;font-weight:600;">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE RESULT PROMPT -->
+<div id="settingsResultModal" class="sr-backdrop" aria-hidden="true">
+  <div class="sr-box" role="alertdialog" aria-modal="true" aria-labelledby="settingsResultTitle">
+    <div id="settingsResultIcon" class="sr-icon ok"><i class="fa-solid fa-circle-check"></i></div>
+    <h3 id="settingsResultTitle">Settings Saved Successfully</h3>
+    <p id="settingsResultMsg"></p>
+    <button type="button" id="settingsResultOk" class="sr-btn">OK</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<div class="assistant-widget">
+    <section id="assistantPanel" class="panel assistant-panel" aria-labelledby="assistantTitle" hidden>
+        <div class="assistant-header">
+            <div class="assistant-avatar" aria-hidden="true"><img src="images/AI.png" alt="MedAssist AI" style="width:100%;height:100%;object-fit:contain;"></div>
+            <div class="assistant-heading">
+                <h2 id="assistantTitle">MedAssist</h2>
+                <span>AI Inventory Assistant ng Sta. Elena District Hospital</span>
+            </div>
+            <button type="button" id="assistantRefresh" class="assistant-icon-button" aria-label="Refresh inventory data" title="Refresh inventory data">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button type="button" id="assistantClose" class="assistant-icon-button" aria-label="Close chat" title="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers are based on the inventory data in this system.</p>
+        <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="assistant-message assistant-message-bot">Hi! I'm MedAssist. Ask me about stock levels, expiring items, or say 'add' / 'release' to manage inventory.</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-assistant-prompt="Which items are low stock?">Low stock</button>
+            <button type="button" data-assistant-prompt="Which items are expiring soon?">Expiring soon</button>
+            <button type="button" data-assistant-prompt="How many items are out of stock?">Out of stock</button>
+        </div>
+        <form id="assistantForm" class="assistant-form">
+            <label class="sr-only" for="assistantInput">Ask about inventory</label>
+            <input id="assistantInput" type="text" maxlength="200" autocomplete="off" placeholder="Ask about your inventory..." required>
+            <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+    <button type="button" id="assistantToggle" class="assistant-launcher" aria-label="Open MedAssist, AI Inventory Assistant" aria-expanded="false" aria-controls="assistantPanel">
+        <img src="images/AI.png" alt="MedAssist AI" aria-hidden="true" class="launcher-robot-img">
+        <span class="assistant-online-dot" aria-hidden="true"></span>
+    </button>
+</div>
+</body>
+</html>

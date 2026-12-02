@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Inventory | Sta. Elena District Hospital
+    </title>
+
+    <link rel="icon" type="image/png" href="images/hospital-logo.png">
+
+    <link rel="stylesheet"
+          href="inventory.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="date.css">
+    <link rel="stylesheet" href="responsive.css">
+    <script src="access-control.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="dashboard_style.css">
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- ==================================================
+         HOSPITAL HEADER
+    ================================================== -->
+
+    <header class="hospital-header">
+
+        <div class="hospital-brand">
+
+
+            <!-- HOSPITAL LOGO -->
+
+            <img src="images/hospital-logo.png" onerror="this.style.display='none'"
+                 alt="Sta. Elena District Hospital Logo"
+                 class="hospital-logo">
+
+
+            <!-- HOSPITAL NAME -->
+
+            <div class="hospital-title">
+
+                <h1>
+                    Sta. Elena District Hospital
+                </h1>
+
+                <p>
+                    Digital Inventory Management System
+                </p>
+
+            </div>
+
+
+        </div>
+
+        <!-- PROFILE (TOP RIGHT) -->
+        <div class="account-area">
+
+            <div class="profile">
+                <div class="profile-picture">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-information">
+                    <strong id="profileName">—</strong>
+                    <span id="profileRole">—</span>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================================================
+         BODY CONTAINER
+    ================================================== -->
+
+    <div class="body-container">
+
+
+
+        <!-- ==================================================
+             SIDEBAR
+        ================================================== -->
+
+                        <aside class="sidebar">
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">MAIN</div>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="sidebar-link active">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">INVENTORY MANAGEMENT</div>
+                <a href="stockout.html" class="sidebar-link">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Stock Out</span>
+                </a>
+                <a href="expiring.html" class="sidebar-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">MONITORING</div>
+                <a href="report.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">SYSTEM</div>
+                <a href="myprofile.html" class="sidebar-link">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="user.html" class="sidebar-link admin-users-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="sidebar-logout" id="sidebarLogout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+
+        </aside>
+
+
+
+        <!-- ==================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="main-content">
+
+
+
+            <!-- ==================================================
+                 PAGE HEADING
+            ================================================== -->
+
+            <section class="page-heading">
+
+
+                <div class="heading-text">
+
+                    <h2>
+                        Inventory
+                    </h2>
+
+                    <p>
+                        Manage and monitor all medical supply records.
+                    </p>
+
+                </div>
+
+
+
+                <!-- SCAN BARCODE BUTTON -->
+
+                <div class="heading-right">
+
+                    <div class="page-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="currentDate">Loading...</span>
+                    </div>
+
+                    <button type="button" class="scan-button" id="scanBarcodeBtn">
+                        <i class="fa-solid fa-barcode"></i>
+                        Scan Barcode
+                    </button>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 SEARCH AND FILTER
+            ================================================== -->
+
+            <section class="filter-section inventory-filters">
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        id="inventorySearch"
+                        type="text"
+                        placeholder="Search item, generic name, batch or barcode..."
+                    >
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <select class="filter-select" id="categoryFilter">
+
+                    <option value="">
+                        All Categories
+                    </option>
+
+                    <option>
+                        Medicine
+                    </option>
+
+                    <option>
+                        Medical Supplies
+                    </option>
+
+                </select>
+
+
+
+                <!-- STATUS -->
+
+                <select class="filter-select" id="statusFilter">
+
+                    <option value="">
+                        All Status
+                    </option>
+
+                    <option value="In Stock">
+                        In Stock
+                    </option>
+
+                    <option value="Low Stock">
+                        Low Stock
+                    </option>
+
+                    <option value="Expiring Soon">
+                        Expiring Soon
+                    </option>
+                    <option value="Expired">
+                        Expired
+                    </option>
+
+                </select>
+
+                <select class="filter-select" id="inventorySort">
+                    <option value="asc">Sort A–Z</option>
+                    <option value="desc">Sort Z–A</option>
+                </select>
+
+                <!-- ADD SUPPLY -->
+
+                <button type="button" class="add-button" id="addSupplyBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Supply
+
+                </button>
+
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 INVENTORY TABLE PANEL
+            ================================================== -->
+
+            <section class="inventory-panel">
+
+
+
+                <!-- PANEL HEADER -->
+
+                <div class="panel-header">
+
+
+                    <div>
+
+                        <h3>
+                            Inventory Records
+                        </h3>
+
+                        <p>
+                            Registered medical supplies and their batch information
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="record-info">
+
+                        <i class="fa-solid fa-box"></i>
+
+                        Inventory List
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ==================================================
+                     TABLE
+                ================================================== -->
+
+                <div class="table-container">
+
+
+                    <table>
+
+
+                        <!-- TABLE HEADER -->
+
+                        <thead>
+                            <tr>
+                                <th class="th-sort" data-sort="barcode">Barcode <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="item_name">Item Name <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="brand">Brand <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="dose">Dose <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="form">Form <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="batches">Batch No. <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="quantity">Quantity <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="expiration">Expiration <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="status">Status <span class="sort-ind"></span></th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+
+
+                        <!-- TABLE BODY -->
+
+                        <tbody><tr><td colspan="11" style="text-align:center;padding:24px;">Loading…</td></tr></tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+
+                <!-- ==================================================
+                     PAGINATION
+                ================================================== -->
+
+                <div class="pagination">
+
+
+                    <span id="recordInfo">Loading…</span>
+
+
+                    <div class="page-buttons">
+
+
+                        <button type="button" id="prevPage">
+
+                            <i class="fa-solid fa-chevron-left"></i>
+
+                        </button>
+
+
+                        <button type="button" id="nextPage">
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+</div>
+
+
+<div class="assistant-widget">
+    <section id="assistantPanel" class="panel assistant-panel" aria-labelledby="assistantTitle" hidden>
+        <div class="assistant-header">
+            <div class="assistant-avatar" aria-hidden="true"><img src="images/AI.png" alt="MedAssist AI" style="width:100%;height:100%;object-fit:contain;"></div>
+            <div class="assistant-heading">
+                <h2 id="assistantTitle">MedAssist</h2>
+                <span>AI Inventory Assistant ng Sta. Elena District Hospital</span>
+            </div>
+            <button type="button" id="assistantRefresh" class="assistant-icon-button" aria-label="Refresh inventory data" title="Refresh inventory data">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button type="button" id="assistantClose" class="assistant-icon-button" aria-label="Close chat" title="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers are based on the inventory data in this system.</p>
+        <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="assistant-message assistant-message-bot">Hi! I'm MedAssist. Ask me about stock levels, expiring items, or say 'add' / 'release' to manage inventory.</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-assistant-prompt="Which items are low stock?">Low stock</button>
+            <button type="button" data-assistant-prompt="Which items are expiring soon?">Expiring soon</button>
+            <button type="button" data-assistant-prompt="How many items are out of stock?">Out of stock</button>
+        </div>
+        <form id="assistantForm" class="assistant-form">
+            <label class="sr-only" for="assistantInput">Ask about inventory</label>
+            <input id="assistantInput" type="text" maxlength="200" autocomplete="off" placeholder="Ask about your inventory..." required>
+            <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+    <button type="button" id="assistantToggle" class="assistant-launcher" aria-label="Open MedAssist, AI Inventory Assistant" aria-expanded="false" aria-controls="assistantPanel">
+        <img src="images/AI.png" alt="MedAssist AI" aria-hidden="true" class="launcher-robot-img">
+        <span class="assistant-online-dot" aria-hidden="true"></span>
+    </button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ADD / EDIT SUPPLY MODAL -->
+<div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add Supply</h3>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button type="button" class="modal-secondary" id="modalCancel">Cancel</button>
+      <button type="button" class="modal-primary" id="modalSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW DETAILS MODAL -->
+<div id="viewModalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+    <div class="modal-header">
+      <h3 id="viewModalTitle"><i class="fa-solid fa-eye" style="color:#087a3d;margin-right:8px;"></i>Item Details</h3>
+      <button type="button" class="modal-close" id="viewModalClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="viewModalBody"></div>
+    <div class="modal-footer">
+      <button type="button" class="modal-secondary" id="viewModalOk">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+<script src="responsive.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Users | Santa Elena District Hospital</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/hospital-logo.png">
+    <link rel="stylesheet" href="user.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="date.css">
+    <link rel="stylesheet" href="responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="access-control.js"></script>
+    <script src="responsive.js"></script>
+    <link rel="stylesheet" href="dashboard_style.css">
+</head>
+
+<body>
+
+<!-- ==================================================
+     HOSPITAL HEADER
+================================================== -->
+
+<header class="hospital-header">
+
+    <div class="hospital-brand">
+
+        <img src="images/hospital-logo.png"
+             onerror="this.style.display='none'"
+             alt="Hospital Logo"
+             class="hospital-logo">
+
+        <div class="hospital-title">
+            <h1>Sta. Elena District Hospital</h1>
+            <p>Digital Inventory Management System</p>
+        </div>
+
+    </div>
+
+    <div class="header-right">
+        <div class="profile">
+            <div class="profile-picture"><i class="fa-solid fa-user"></i></div>
+            <div>
+                <strong id="profileName">—</strong>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     BODY CONTAINER
+================================================== -->
+
+<div class="body-container">
+
+
+<!-- ==================================================
+     SIDEBAR
+================================================== -->
+
+                <aside class="sidebar">
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">MAIN</div>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">INVENTORY MANAGEMENT</div>
+                <a href="stockout.html" class="sidebar-link">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Stock Out</span>
+                </a>
+                <a href="expiring.html" class="sidebar-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">MONITORING</div>
+                <a href="report.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">SYSTEM</div>
+                <a href="myprofile.html" class="sidebar-link">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="user.html" class="sidebar-link active admin-users-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="sidebar-logout" id="sidebarLogout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+
+        </aside>
+
+
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
+
+<main class="main-content">
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div class="heading-text">
+
+            <h2>
+
+                <i class="fa-solid fa-users"></i>
+
+                User Management
+
+            </h2>
+
+            <p>
+                Manage system users, roles, and account access.
+            </p>
+
+        </div>
+
+
+        <button class="add-user-btn"
+                onclick="openUserModal()">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Add User
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         SUMMARY CARDS
+    ================================================== -->
+
+    <div class="summary-container">
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Total Users
+                </span>
+
+                <strong id="totalUsers">—</strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon active-icon">
+
+                <i class="fa-solid fa-user-check"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Active Users
+                </span>
+
+                <strong id="activeUsers">—</strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon admin-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Administrators
+                </span>
+
+                <strong>
+                    1
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon manager-icon">
+
+                <i class="fa-solid fa-user-gear"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Inventory Managers
+                </span>
+
+                <strong>
+                    2
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         FILTER SECTION
+    ================================================== -->
+
+    <div class="filter-section">
+
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   id="userSearch"
+                   placeholder=""
+                   value=""
+                   autocomplete="off"
+                   onkeyup="searchUsers()">
+
+        </div>
+
+
+        <select id="roleFilter"
+                onchange="filterUsers()">
+
+            <option value="">
+                All Roles
+            </option>
+
+            <option value="Administrator">
+                Administrator
+            </option>
+
+            <option value="Inventory Manager">
+                Inventory Manager
+            </option>
+
+        </select>
+
+
+        <select id="statusFilter"
+                onchange="filterUsers()">
+
+            <option value="">
+                All Status
+            </option>
+
+            <option value="Active">
+                Active
+            </option>
+
+            <option value="Inactive">
+                Inactive
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         USER TABLE
+    ================================================== -->
+
+    <div class="table-card">
+
+
+        <div class="table-header">
+
+            <div>
+
+                <h3>
+                    System Users
+                </h3>
+
+                <p>
+                    Users who have access to the hospital inventory system.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="table-container">
+
+            <table id="usersTable">
+
+                <thead>
+                    <tr>
+                        <th class="th-sort" data-sort="full_name">USER <span class="sort-ind"></span></th>
+                        <th class="th-sort" data-sort="username">USERNAME <span class="sort-ind"></span></th>
+                        <th class="th-sort" data-sort="role">ROLE <span class="sort-ind"></span></th>
+                        <th class="th-sort" data-sort="contact">CONTACT <span class="sort-ind"></span></th>
+                        <th class="th-sort" data-sort="status">STATUS <span class="sort-ind"></span></th>
+                        <th class="th-sort" data-sort="last_login">LAST LOGIN <span class="sort-ind"></span></th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+</main>
+
+</div>
+
+
+
+<!-- ==================================================
+     ADD USER MODAL
+================================================== -->
+
+<div class="user-modal"
+     id="userModal">
+
+    <div class="user-modal-content">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    Add New User
+                </h2>
+
+                <p>
+                    Create an account for a hospital system user.
+                </p>
+
+            </div>
+
+
+            <button class="close-btn"
+                    onclick="closeUserModal()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <form id="userForm"
+              onsubmit="saveUser(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           id="fullName"
+                           placeholder="Enter full name"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Username
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           placeholder="Enter username"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Position
+                    </label>
+
+                    <input type="text"
+                           id="position"
+                           placeholder="Enter position"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Number
+                    </label>
+
+                    <input type="text"
+                           id="contact"
+                           placeholder="09XXXXXXXXX"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Role
+                    </label>
+
+                    <select id="userRole"
+                            required>
+
+                        <option value="">
+                            Select Role
+                        </option>
+
+                        <option value="Administrator">
+                            Administrator
+                        </option>
+
+                        <option value="Inventory Manager">
+                            Inventory Manager
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Account Status
+                    </label>
+
+                    <select id="userStatus"
+                            required>
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Create password"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Confirm Password
+                    </label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm password"
+                           required>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="closeUserModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="submit"
+                        class="save-btn">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create User
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<script>
+// ==========================================================
+// USERS PAGE — Supabase version
+// Requires the Supabase CDN and supabase-config.js in the document head.
+// ==========================================================
+
+const ROLE_LABEL = { admin: "Administrator", inventory_manager: "Inventory Manager" };
+const ROLE_CLASS = { admin: "administrator", inventory_manager: "manager" };
+const ROLE_FROM_LABEL = { "Administrator": "admin", "Inventory Manager": "inventory_manager" };
+
+let currentAdmin = null;
+let usersCache = new Map();
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[ch]));
+}
+
+// ---------- Session guard (administrators only) ----------
+(async function init() {
+    currentAdmin = await ensureAuth(["admin"]);
+    if (!currentAdmin) return;
+
+    const pn = document.getElementById("profileName");
+    const pr = document.getElementById("profileRole");
+    if (pn) pn.textContent = currentAdmin.full_name || currentAdmin.username;
+
+    const confirmLogout = () => showLogoutDialog();
+
+    document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        confirmLogout();
+    });
+    document.getElementById("sidebarLogout")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        confirmLogout();
+    });
+    document.getElementById("sidebarProfile")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast(`Logged in as: ${currentAdmin.full_name || currentAdmin.username}`);
+    });
+
+    await loadUsers();
+})();
+
+// ---------- UI helpers ----------
+function showToast(msg) {
+    let el = document.getElementById("userToast");
+    if (!el) {
+        el = document.createElement("div");
+        el.id = "userToast";
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.opacity = "1";
+    el.style.transform = "translate(-50%, -50%) scale(1)";
+    clearTimeout(window.__userToast);
+    window.__userToast = setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translate(-50%, -50%) scale(0.85)";
+    }, 2600);
+}
+
+function showConfirm(message, onConfirm, okLabel = "OK", danger = true) {
+    const modal = document.getElementById("confirmModal");
+    if (!modal) return;
+    const okBtn    = document.getElementById("confirmOk");
+    const cancelBtn = document.getElementById("confirmCancel");
+    document.getElementById("confirmMessage").textContent = message;
+    okBtn.textContent = okLabel;
+    okBtn.style.background = danger ? "#c52e26" : "#087a3d";
+    okBtn.disabled = false;
+    modal.style.display = "flex";
+
+    // Clone to remove any old event listeners
+    const newOk     = okBtn.cloneNode(true);
+    const newCancel = cancelBtn.cloneNode(true);
+    okBtn.replaceWith(newOk);
+    cancelBtn.replaceWith(newCancel);
+
+    newOk.textContent  = okLabel;
+    newOk.style.background = danger ? "#c52e26" : "#087a3d";
+
+    newCancel.onclick = () => { modal.style.display = "none"; };
+    newOk.onclick = async () => {
+        newOk.disabled   = true;
+        newOk.textContent = "Please wait…";
+        modal.style.display = "none";
+        try { await onConfirm(); } catch (err) { console.error(err); showToast(err.message || "Operation failed."); }
+    };
+}
+
+// ---------- Edge function caller ----------
+// Add, edit, or deactivate users.
+// 1) Prefer the database functions in update-v4.sql; no deployment is required.
+// 2) Fall back to the deployed "admin-users" Edge Function when those functions are missing.
+function rpcCall(body) {
+    if (body.action === "create") {
+        return ["admin_create_user", {
+            p_username:  body.username,
+            p_password:  body.password,
+            p_full_name: body.full_name ?? "",
+            p_position:  body.position ?? "",
+            p_contact:   body.contact ?? "",
+            p_role:      body.role,
+            p_status:    body.status || "Active"
+        }];
+    }
+    return ["admin_update_user", {
+        p_id:        body.id,
+        p_username:  body.username ?? null,
+        p_full_name: body.full_name ?? null,
+        p_position:  body.position ?? null,
+        p_contact:   body.contact ?? null,
+        p_role:      body.role ?? null,
+        p_status:    body.status ?? null,
+        p_password:  body.password || null
+    }];
+}
+
+async function callAdminFn(body) {
+    const [fn, params] = rpcCall(body);
+    const { error } = await sb.rpc(fn, params);
+    if (!error) return { ok: true };
+
+    // Show validation errors from database rules (for example, "Username already exists.").
+    if (error.code === "P0001") throw new Error(error.message);
+
+    // Fall back when the SQL functions have not been created by update-v4.sql.
+    const missing = error.code === "PGRST202" || error.code === "42883" ||
+                    /could not find the function/i.test(error.message || "");
+    if (missing) {
+        try {
+            return await callEdgeFn(body);
+        } catch (e) {
+            if (e.unreachable) {
+                throw new Error("Run update-v4.sql in the Supabase SQL Editor to enable adding and editing users (see SETUP-GUIDE).");
+            }
+            throw e;
+        }
+    }
+
+    console.error(error);
+    throw new Error(error.message || "Request failed.");
+}
+
+async function callEdgeFn(body) {
+    const { data, error } = await sb.functions.invoke("admin-users", { body });
+    if (error) {
+        let msg = "";
+        try {
+            const j = await error.context.json();
+            if (j?.error) msg = j.error;
+        } catch (_) { /* The response body is not valid JSON. */ }
+
+        if (!msg) {
+            const status = error.context?.status;
+            if (error.name === "FunctionsFetchError" || /failed to send a request/i.test(error.message || "") || status === 404) {
+                msg = "Cannot reach the 'admin-users' function. Deploy it in Supabase > Edge Functions (see SETUP-GUIDE, Step 3).";
+            } else if (status === 401) {
+                msg = "Your session expired. Please log in again.";
+            } else {
+                msg = error.message || "Request failed.";
+            }
+        }
+        const err = new Error(msg);
+        err.unreachable = msg.startsWith("Cannot reach");
+        throw err;
+    }
+    if (data?.error) throw new Error(data.error);
+    return data;
+}
+
+// ---------- Load & render ----------
+function rowHtml(u) {
+    const status   = u.status || "Active";
+    const isActive = status === "Active";
+    const isSelf   = currentAdmin && u.id === currentAdmin.id;
+    const roleName = ROLE_LABEL[u.role] || u.role || "—";
+    const roleCls  = ROLE_CLASS[u.role] || "manager";
+    const initials = (u.full_name || u.username || "US")
+        .split(" ").filter(Boolean).map(n => n[0]).join("").slice(0, 2).toUpperCase();
+    const lastLogin = u.last_login
+        ? new Date(u.last_login).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })
+        : "Never";
+
+    let toggleBtn = "";
+    if (!isSelf) {
+        const statusBtn = isActive
+            ? `<button class="action-btn delete" onclick="deactivateUser(this)" title="Deactivate"><i class="fa-solid fa-user-slash"></i></button>`
+            : `<button class="action-btn activate" onclick="activateUser(this)" title="Activate"><i class="fa-solid fa-user-check"></i></button>`;
+        const removeBtn = `<button class="action-btn delete" onclick="removeUser(this)" title="Remove user permanently" style="background:#c52e26;color:#fff;"><i class="fa-solid fa-trash"></i></button>`;
+        toggleBtn = statusBtn + removeBtn;
+    }
+
+    return `
+        <tr data-id="${escapeHtml(u.id)}" data-role="${escapeHtml(roleName)}" data-status="${escapeHtml(status)}">
+            <td>
+                <div class="user-info">
+                    <div class="user-avatar">${escapeHtml(initials)}</div>
+                    <div>
+                        <strong>${escapeHtml(u.full_name || "No Name")}</strong>
+                        <small>${escapeHtml(u.position || roleName)}</small>
+                    </div>
+                </div>
+            </td>
+            <td>${escapeHtml(u.username)}</td>
+            <td><span class="role ${roleCls}">${escapeHtml(roleName)}</span></td>
+            <td>${escapeHtml(u.contact || "N/A")}</td>
+            <td><span class="status ${isActive ? "active" : "inactive"}">${escapeHtml(status)}</span></td>
+            <td>${escapeHtml(lastLogin)}</td>
+            <td>
+                <button class="action-btn" onclick="editUser(this)" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                ${toggleBtn}
+            </td>
+        </tr>`;
+}
+
+async function loadUsers() {
+    const tbody = document.querySelector("#usersTable tbody");
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;">Loading users…</td></tr>`;
+
+    const { data, error } = await sb
+        .from("profiles").select("id,username,full_name,position,contact,role,status,last_login,created_at")
+        .order("full_name", { ascending: true });
+
+    if (error) {
+        console.error("Error loading users:", error);
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;">Could not load users.</td></tr>`;
+        showToast("Error loading users from database.");
+        return;
+    }
+
+    usersCache = new Map(data.map(u => [u.id, u]));
+    tbody.innerHTML = data.length
+        ? data.map(rowHtml).join("")
+        : `<tr><td colspan="7" style="text-align:center;padding:24px;">No users yet.</td></tr>`;
+
+    updateSummary();
+    applyUserFilters();
+}
+
+function updateSummary() {
+    const all = [...usersCache.values()];
+    const totalEl  = document.getElementById("totalUsers");
+    const activeEl = document.getElementById("activeUsers");
+    if (totalEl)  totalEl.textContent  = all.length;
+    if (activeEl) activeEl.textContent = all.filter(u => (u.status || "Active") === "Active").length;
+}
+
+// ---------- Combined search and filter handlers to prevent event conflicts ----------
+const userSortState = { key: "full_name", dir: "asc" };
+
+function cmpUserSort(a, b, dir) {
+    const mul = dir === "desc" ? -1 : 1;
+    if (a == null && b == null) return 0;
+    if (a == null || a === "") return 1;
+    if (b == null || b === "") return -1;
+    const da = Date.parse(a), db = Date.parse(b);
+    if (!isNaN(da) && !isNaN(db) && /\d{4}-\d{2}/.test(String(a)) && /\d{4}-\d{2}/.test(String(b))) {
+        return (da - db) * mul;
+    }
+    return String(a).localeCompare(String(b), undefined, { sensitivity: "base", numeric: true }) * mul;
+}
+
+function applyUserFilters() {
+    const q      = (document.getElementById("userSearch")?.value || "").trim().toLowerCase();
+    const role   = document.getElementById("roleFilter")?.value || "";
+    const status = document.getElementById("statusFilter")?.value || "";
+    const tbody  = document.querySelector("#usersTable tbody");
+    if (!tbody || !usersCache) return;
+
+    let list = [...usersCache.values()].filter(u => {
+        const text = [u.full_name, u.username, u.position, u.contact, u.role, u.status].join(" ").toLowerCase();
+        const matchQ = !q || text.includes(q);
+        const matchR = !role || u.role === role;
+        const matchS = !status || (u.status || "Active") === status;
+        return matchQ && matchR && matchS;
+    });
+    const getters = {
+        full_name: u => u.full_name || "",
+        username: u => u.username || "",
+        role: u => u.role || "",
+        contact: u => u.contact || "",
+        status: u => u.status || "",
+        last_login: u => u.last_login || "",
+    };
+    const get = getters[userSortState.key] || getters.full_name;
+    list.sort((a, b) => cmpUserSort(get(a), get(b), userSortState.dir));
+
+    tbody.innerHTML = list.length
+        ? list.map(rowHtml).join("")
+        : `<tr><td colspan="7" style="text-align:center;padding:24px;">No matching users.</td></tr>`;
+}
+function searchUsers() { applyUserFilters(); }
+function filterUsers() { applyUserFilters(); }
+
+// Clickable column headers on Users table
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector("#usersTable thead")?.addEventListener("click", (e) => {
+        const th = e.target.closest("th.th-sort");
+        if (!th) return;
+        const key = th.dataset.sort;
+        if (!key) return;
+        if (userSortState.key === key) userSortState.dir = userSortState.dir === "asc" ? "desc" : "asc";
+        else { userSortState.key = key; userSortState.dir = "asc"; }
+        th.closest("thead").querySelectorAll("th.th-sort").forEach(h => {
+            h.classList.toggle("is-asc", h.dataset.sort === userSortState.key && userSortState.dir === "asc");
+            h.classList.toggle("is-desc", h.dataset.sort === userSortState.key && userSortState.dir === "desc");
+        });
+        applyUserFilters();
+    });
+});
+
+// ---------- Add / Edit modal ----------
+function openUserModal(editRow) {
+    const modal = document.getElementById("userModal");
+    const title = modal.querySelector("h2");
+    const btn   = modal.querySelector(".save-btn");
+
+    document.getElementById("userForm").reset();
+
+    const user = editRow ? usersCache.get(editRow.dataset.id) : null;
+
+    if (user) {
+        title.textContent = "Edit User";
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
+
+        document.getElementById("fullName").value   = user.full_name || "";
+        document.getElementById("username").value   = user.username || "";
+        document.getElementById("position").value   = user.position || "";
+        document.getElementById("contact").value    = user.contact || "";
+        document.getElementById("userRole").value   = ROLE_LABEL[user.role] || "";
+        document.getElementById("userStatus").value = user.status || "Active";
+        document.getElementById("password").required = false;
+        document.getElementById("confirmPassword").required = false;
+        document.getElementById("password").placeholder = "Leave blank to keep current password";
+
+        // Prevent an administrator from changing their own role or status.
+        const isSelf = user.id === currentAdmin.id;
+        document.getElementById("userRole").disabled   = isSelf;
+        document.getElementById("userStatus").disabled = isSelf;
+
+        modal._editRow = editRow;
+    } else {
+        title.textContent = "Add New User";
+        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create User';
+        document.getElementById("password").required = true;
+        document.getElementById("confirmPassword").required = true;
+        document.getElementById("password").placeholder = "Create password (min. 8 characters)";
+        document.getElementById("userRole").disabled   = false;
+        document.getElementById("userStatus").disabled = false;
+        modal._editRow = null;
+    }
+
+    modal.classList.add("show");
+}
+
+function closeUserModal() {
+    document.getElementById("userModal").classList.remove("show");
+}
+
+function editUser(button) {
+    openUserModal(button.closest("tr"));
+}
+
+// ---------- Save ----------
+async function saveUser(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const username = document.getElementById("username").value.trim().toLowerCase();
+    const position = document.getElementById("position").value.trim();
+    const contact  = document.getElementById("contact").value.trim();
+    const role     = ROLE_FROM_LABEL[document.getElementById("userRole").value];
+    const status   = document.getElementById("userStatus").value;
+    const password = document.getElementById("password").value;
+    const confirmP = document.getElementById("confirmPassword").value;
+
+    if (!role) return showToast("Please select a role.");
+    if (!/^[a-z0-9._-]{3,30}$/.test(username)) {
+        return showToast("Username: 3–30 characters (letters, numbers, . _ -).");
+    }
+    if (password || confirmP) {
+        if (password !== confirmP) return showToast("Passwords do not match.");
+        if (password.length < 8)   return showToast("Password must be at least 8 characters.");
+    }
+
+    const modal   = document.getElementById("userModal");
+    const editRow = modal._editRow;
+    const saveBtn = modal.querySelector(".save-btn");
+    const label   = saveBtn.innerHTML;
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving…";
+
+    try {
+        if (editRow) {
+            const id = editRow.dataset.id;
+            const payload = { action: "update", id, username, full_name: fullName, position, contact };
+            // Do not submit role or status fields when editing the current administrator.
+            if (!document.getElementById("userRole").disabled)   payload.role   = role;
+            if (!document.getElementById("userStatus").disabled) payload.status = status;
+            if (password) payload.password = password;
+
+            await callAdminFn(payload);
+            showToast(`${fullName || username} updated successfully.`);
+        } else {
+            await callAdminFn({
+                action: "create", username, password,
+                full_name: fullName, position, contact, role, status
+            });
+            showToast(`${fullName || username} account created successfully.`);
+        }
+
+        closeUserModal();
+        await loadUsers();
+    } catch (err) {
+        console.error("Error saving user:", err);
+        showToast(err.message || "Failed to save user.");
+    } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = label;
+    }
+}
+
+// ---------- Deactivate / Activate ----------
+async function setUserStatus(id, newStatus, name) {
+    try {
+        await callAdminFn({ action: "update", id, status: newStatus });
+        showToast(`${name} ${newStatus === "Active" ? "activated" : "deactivated"}.`);
+        await loadUsers();
+    } catch (err) {
+        console.error(err);
+        showToast(err.message || "Failed to update user status.");
+    }
+}
+
+function deactivateUser(button) {
+    const row  = button.closest("tr");
+    const name = row.querySelector("strong")?.textContent.trim() || "this user";
+    showConfirm(`Deactivate ${name}? They will no longer be able to log in.`,
+        () => setUserStatus(row.dataset.id, "Inactive", name), "Deactivate", true);
+}
+
+async function removeUser(button) {
+    const row  = button.closest("tr");
+    const id   = row.dataset.id;
+    const name = row.querySelector("strong")?.textContent.trim() || "this user";
+    if (currentAdmin && id === currentAdmin.id) {
+        return showToast("You cannot remove your own account.");
+    }
+    showConfirm(
+        `Permanently remove ${name}? This cannot be undone. The account will be deleted.`,
+        async () => {
+            try {
+                // Prefer admin_delete_user RPC (deletes auth user + profile)
+                const { error: rpcErr } = await sb.rpc("admin_delete_user", { p_id: id });
+                if (rpcErr) {
+                    // Fallback: delete profile row (may fail if FK requires auth.users delete)
+                    const { error } = await sb.from("profiles").delete().eq("id", id);
+                    if (error) throw rpcErr;
+                }
+                usersCache.delete(id);
+                showToast(`${name} has been removed.`);
+                await loadUsers();
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || "Failed to remove user. Run admin_delete_user SQL in Supabase if needed.");
+            }
+        },
+        "Remove",
+        true
+    );
+}
+
+function activateUser(button) {
+    const row  = button.closest("tr");
+    const name = row.querySelector("strong")?.textContent.trim() || "this user";
+    showConfirm(`Activate ${name}?`,
+        () => setUserStatus(row.dataset.id, "Active", name), "Activate", false);
+}
+</script>
+<script src="app.js"></script>
+<div class="assistant-widget">
+    <section id="assistantPanel" class="panel assistant-panel" aria-labelledby="assistantTitle" hidden>
+        <div class="assistant-header">
+            <div class="assistant-avatar" aria-hidden="true"><img src="images/AI.png" alt="MedAssist AI" style="width:100%;height:100%;object-fit:contain;"></div>
+            <div class="assistant-heading">
+                <h2 id="assistantTitle">MedAssist</h2>
+                <span>AI Inventory Assistant ng Sta. Elena District Hospital</span>
+            </div>
+            <button type="button" id="assistantRefresh" class="assistant-icon-button" aria-label="Refresh inventory data" title="Refresh inventory data">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button type="button" id="assistantClose" class="assistant-icon-button" aria-label="Close chat" title="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers are based on the inventory data in this system.</p>
+        <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="assistant-message assistant-message-bot">Hi! I'm MedAssist. Ask me about stock levels, expiring items, or say 'add' / 'release' to manage inventory.</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-assistant-prompt="Which items are low stock?">Low stock</button>
+            <button type="button" data-assistant-prompt="Which items are expiring soon?">Expiring soon</button>
+            <button type="button" data-assistant-prompt="How many items are out of stock?">Out of stock</button>
+        </div>
+        <form id="assistantForm" class="assistant-form">
+            <label class="sr-only" for="assistantInput">Ask about inventory</label>
+            <input id="assistantInput" type="text" maxlength="200" autocomplete="off" placeholder="Ask about your inventory..." required>
+            <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+    <button type="button" id="assistantToggle" class="assistant-launcher" aria-label="Open MedAssist, AI Inventory Assistant" aria-expanded="false" aria-controls="assistantPanel">
+        <img src="images/AI.png" alt="MedAssist AI" aria-hidden="true" class="launcher-robot-img">
+        <span class="assistant-online-dot" aria-hidden="true"></span>
+    </button>
+</div>
+</body>
+</html>

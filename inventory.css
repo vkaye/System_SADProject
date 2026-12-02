@@ -1,0 +1,804 @@
+﻿/* ==================================================
+   RESET
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7f6;
+    color: #252a2d;
+}
+
+/* ==================================================
+   MAIN PAGE
+================================================== */
+
+.page {
+    min-height: 100vh;
+}
+
+/* ==================================================
+   HOSPITAL HEADER — aligned to header.css standard
+================================================== */
+
+.hospital-header {
+    height: 105px;
+    background: linear-gradient(135deg, #087a3d, #14934d);
+    border-bottom: 5px solid #f5b719;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 40px;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.hospital-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hospital-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.hospital-title h1 {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.hospital-title p {
+    color: #ffc21c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ACCOUNT AREA */
+.account-area {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-picture {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.88);
+    color: #087a3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: right;
+}
+
+.profile-information strong {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.profile-information span {
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 7px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: rgba(255,255,255,0.28);
+    border-color: rgba(255,255,255,0.8);
+}
+
+
+/* ==================================================
+   BODY
+================================================== */
+
+.body-container {
+    display: flex;
+    min-height: calc(100vh - 105px);
+    padding-top: 105px;
+}
+
+/* ==================================================
+   SIDEBAR — defer to sidebar.css; minimal here
+================================================== */
+
+.sidebar {
+    width: 250px;
+    background: white;
+    border-right: 1px solid #e0e5e2;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 15px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 105px;
+    left: 0;
+    height: calc(100vh - 105px);
+    overflow-y: auto;
+    z-index: 999;
+    box-sizing: border-box;
+}
+
+.sidebar-section { margin-bottom: 22px; }
+
+.sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7b8580;
+    letter-spacing: 0.8px;
+    padding: 0 13px 8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #202428;
+    padding: 12px 13px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar-link i { width: 20px; text-align: center; font-size: 16px; }
+.sidebar-link:hover { background: #eef8f1; color: #087a3d; }
+.sidebar-link.active { background: #087a3d; color: white; font-weight: 600; }
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e4e8e5;
+}
+
+.sidebar-logout {
+    width: 100%;
+    border: none;
+    background: white;
+    color: #202428;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+}
+
+.sidebar-logout:hover { background: #fff1f1; color: #c62828; }
+
+
+/* ==================================================
+   MAIN CONTENT — standard values
+================================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 32px;
+    background: #f5f7f6;
+    margin-left: 250px;
+    min-height: calc(100vh - 105px);
+}
+
+
+/* ==================================================
+   PAGE HEADING
+================================================== */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.heading-text h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #202428;
+    margin-bottom: 4px;
+}
+
+.heading-text p {
+    font-size: 13px;
+    color: #73787d;
+}
+
+
+/* ==================================================
+   SCAN BARCODE BUTTON
+================================================== */
+
+.scan-button {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 7px;
+    background: #07803f;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.scan-button:hover {
+    background: #066d35;
+}
+
+
+/* ==================================================
+   SEARCH AND FILTER
+================================================== */
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: nowrap;
+}
+
+/* SEARCH */
+
+.search-box {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    background: white;
+    border: 1px solid #dfe4e1;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+}
+
+.search-box i {
+    color: #858b8e;
+    margin-right: 10px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #333;
+    height: 36px;
+}
+
+.search-box input::placeholder {
+    color: #9a9d9f;
+}
+
+
+/* SELECT */
+
+.filter-select {
+    height: 36px;
+    width: 148px;
+    flex-shrink: 0;
+    padding: 0 10px;
+    border: 1px solid #dfe4e1;
+    border-radius: 7px;
+    background: white;
+    color: #454a4d;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+/* ADD BUTTON */
+
+.add-button {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 7px;
+    background: #07803f;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-button:hover {
+    background: #066d35;
+}
+
+
+/* ==================================================
+   INVENTORY PANEL — standard border-radius
+================================================== */
+
+.inventory-panel {
+    background: white;
+    border: 1px solid #e0e4e2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    padding: 0;
+}
+
+
+/* ==================================================
+   PANEL HEADER — standard padding/font
+================================================== */
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e6e8e7;
+}
+
+.panel-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #252a2d;
+}
+
+.panel-header p {
+    font-size: 12px;
+    color: #7b8083;
+    margin-top: 2px;
+}
+
+.record-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #07803f;
+    font-weight: 500;
+}
+
+.record-info i {
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   TABLE — standard padding/font
+================================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #fafbfa;
+}
+
+th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4d5356;
+    border-bottom: 1px solid #e5e7e6;
+    white-space: nowrap;
+}
+
+td {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #3d4245;
+    border-bottom: 1px solid #eeeeee;
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: 0.15s;
+}
+
+tbody tr:hover {
+    background: #fafcfb;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ==================================================
+   BARCODE
+================================================== */
+
+.barcode-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #087a3d;
+    font-weight: 600;
+}
+
+.barcode-id i {
+    font-size: 17px;
+}
+
+
+/* ==================================================
+   QUANTITY COLORS
+================================================== */
+
+.quantity-green { color: #07803f; font-weight: 700; }
+.quantity-yellow { color: #d58c00; font-weight: 700; }
+.quantity-red { color: #d93229; font-weight: 700; }
+
+
+/* ==================================================
+   STATUS
+================================================== */
+
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.in-stock  { background: #e4f4e9; color: #267347; }
+.low-stock { background: #fff2d8; color: #ad7200; }
+.out-stock { background: #fde7e5; color: #c52e26; }
+.expiring  { background: #e8f0fb; color: #3173ae; }
+
+
+/* ==================================================
+   ACTION BUTTONS — standard 32px icon buttons
+================================================== */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.15s;
+}
+
+.action-button.btn-view  { color: #2e7dc5; }
+.action-button.btn-view:hover  { background: #e8f2fb; color: #1a5e9e; }
+
+.action-button.btn-edit  { color: #b07600; }
+.action-button.btn-edit:hover  { background: #fff6e0; color: #8a5c00; }
+
+.action-button.btn-delete { color: #c52e26; }
+.action-button.btn-delete:hover { background: #fde7e5; color: #9e1f18; }
+
+
+/* ==================================================
+   PAGINATION
+================================================== */
+
+.pagination {
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: #777;
+    font-size: 12px;
+    border-top: 1px solid #eeeeee;
+}
+
+.page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.page-buttons button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dfe3e1;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #555;
+    font-size: 13px;
+}
+
+.page-buttons button:hover { background: #edf7f0; color: #087a3d; }
+.page-buttons .current-page { background: #07803f; border-color: #07803f; color: white; }
+
+
+/* ==================================================
+   FUNCTIONAL UI FIXES
+================================================== */
+button, a, select, input { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid rgba(7,128,63,.25);
+    outline-offset: 2px;
+}
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    z-index: 99999;
+    background: #252a2d;
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.28);
+    font-size: 14px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    min-width: 240px;
+    max-width: 380px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.empty-row td { text-align: center; padding: 35px; color: #777; }
+
+/* ==================================================
+   MODAL — standard inner padding / border-radius
+================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.38);
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+    width: min(520px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+.modal-header, .modal-footer {
+    padding: 28px 28px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.modal-header { padding: 28px 28px 20px; }
+.modal-header h2, .modal-header h3 { font-size: 18px; font-weight: 700; }
+.modal-footer { padding: 16px 28px 24px; border-top: 1px solid #eee; border-bottom: 0; justify-content: flex-end; gap: 8px; }
+.modal-body { padding: 16px 28px 24px; }
+.modal-close {
+    border: 0; background: transparent; cursor: pointer; font-size: 20px; color: #666;
+}
+
+/* Form grid in modal */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 13px; font-weight: 600; color: #454a4d; display: block; margin-bottom: 6px; }
+.form-field input, .form-field select {
+    height: 36px; border: 1px solid #dfe4e1; border-radius: 7px;
+    padding: 0 12px; outline: none; font-size: 13px;
+}
+.form-field input:focus, .form-field select:focus { border-color: #07803f; }
+.modal-primary, .modal-secondary {
+    border: 0; border-radius: 7px; padding: 8px 16px; cursor: pointer; font-size: 13px; height: 36px;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.modal-primary { background: #07803f; color: #fff; }
+.modal-secondary { background: #eef1ef; color: #444; }
+
+
+/* ==================================================
+   PAGE DATE WIDGET
+================================================== */
+
+.heading-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #e1e4e2;
+    border-bottom: 3px solid #07803f;
+    border-radius: 8px;
+    padding: 0 14px;
+    height: 38px;
+    font-size: 13px;
+    color: #333;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+.page-date i { font-size: 15px; color: #555; }
+
+/* View details modal rows */
+.stock-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+}
+.stock-detail-row:last-child { border-bottom: none; }
+.stock-detail-label { color: #777; font-weight: 500; }
+.stock-detail-value { color: #222; font-weight: 600; text-align: right; }
+
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 1100px) {
+    .filter-section { flex-wrap: nowrap; }
+    .search-box { min-width: 180px; }
+}
+
+@media (max-width: 950px) {
+    .hospital-header { padding: 0 20px; }
+    .hospital-title h1 { font-size: 20px; }
+    .hospital-title p { font-size: 12px; }
+    .account-area { right: 20px; }
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+}
+
+@media (max-width: 700px) {
+    .hospital-header { height: auto; min-height: 90px; padding: 10px 15px; }
+    .hospital-brand { margin-right: 170px; gap: 10px; }
+    .hospital-logo { width: 48px; height: 48px; }
+    .hospital-title h1 { font-size: 15px; }
+    .hospital-title p { font-size: 10px; }
+    .account-area { right: 12px; }
+    .profile-picture { width: 30px; height: 30px; font-size: 13px; }
+    .profile-information strong { font-size: 11px; }
+    .profile-information span { font-size: 9px; }
+    .logout-btn { height: 26px; padding: 0 8px; font-size: 10px; }
+    .page-heading { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .scan-button { width: 100%; }
+    .filter-select { width: 100%; }
+    .add-button { width: 100%; }
+    .pagination { flex-direction: column; gap: 10px; padding: 15px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.full { grid-column: auto; }
+}
+
+@media (max-width: 800px) {
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+}
+
+/* Hide role label under profile name in header */
+#profileRole { display: none !important; }
+
+/* An item can have several alerts at once (e.g. Expired + Low Stock) */
+.status-stack { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.expired { background: #f2eeee; color: #8a3c3c; }
+
+/* =====================================================
+   MOBILE LAYOUT FIX — overrides 105px desktop header
+   height for phone/tablet (header shrinks to 72px)
+   ===================================================== */
+@media (max-width: 900px) {
+    .body-container,
+    .main-layout,
+    .page-layout,
+    .layout-wrapper {
+        padding-top: 72px !important;
+        min-height: calc(100dvh - 72px) !important;
+    }
+    .main-content,
+    .content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 16px !important;
+    }
+}
+@media (max-width: 480px) {
+    .main-content,
+    .content {
+        padding: 12px !important;
+    }
+}

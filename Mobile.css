@@ -1,0 +1,58 @@
+/* ==================================================
+   mobile.css — shared phone layout adjustments
+   (loaded automatically by supabase-config.js and limited to small screens)
+================================================== */
+
+@media (max-width: 700px) {
+
+    /* Prevent iOS from zooming in when an input receives focus. */
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+
+    /* Allow wide tables to scroll horizontally on touch screens. */
+    .table-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Ensure tables have a minimum width on small screens. */
+    .table-container table,
+    .table-wrapper table {
+        min-width: 600px;
+    }
+
+    /* Keep add, edit, and view dialogs within the phone viewport. */
+    .modal {
+        width: calc(100% - 24px) !important;
+        max-height: 92vh !important;
+        overflow-y: auto !important;
+    }
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .form-grid .form-field.full {
+        grid-column: 1 / -1 !important;
+    }
+
+    /* Keep primary controls large enough for touch input. */
+    .scan-button, .add-button,
+    .modal-primary, .modal-secondary,
+    button, .btn, .btn-primary, .btn-save,
+    .add-user-btn, .generate-btn {
+        min-height: 36px !important;
+    }
+
+    /* Adequate tap target for all interactive elements */
+    .action-button, .action-btn, .btn-sm, .icon-btn {
+        min-width: 32px !important;
+        min-height: 32px !important;
+    }
+
+    /* Main content full width on mobile */
+    .main-content {
+        padding: 16px !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}

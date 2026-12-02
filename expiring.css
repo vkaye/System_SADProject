@@ -1,0 +1,816 @@
+﻿/* ==================================================
+   GENERAL
+================================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7f6;
+    color: #26332c;
+}
+
+.page { min-height: 100vh; }
+
+/* ==================================================
+   HOSPITAL HEADER — aligned to header.css standard
+================================================== */
+
+.hospital-header {
+    height: 105px;
+    background: linear-gradient(135deg, #087a3d, #14934d);
+    border-bottom: 5px solid #f5b719;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.hospital-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hospital-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.hospital-title h1 {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.hospital-title p {
+    color: #ffc21c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ACCOUNT AREA */
+.account-area {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-picture {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.88);
+    color: #087a3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: right;
+}
+
+.profile-information strong { color: #fff; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.profile-information span   { color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 400; line-height: 1.3; }
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 7px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.logout-btn:hover { background: rgba(255,255,255,0.28); }
+
+/* ==================================================
+   BODY CONTAINER
+================================================== */
+
+.body-container {
+    display: flex;
+    min-height: calc(100vh - 105px);
+    padding-top: 105px;
+}
+
+/* ==================================================
+   SIDEBAR — defer to sidebar.css; minimal here
+================================================== */
+
+.sidebar {
+    width: 250px;
+    background: white;
+    border-right: 1px solid #e0e5e2;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 15px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 105px;
+    left: 0;
+    height: calc(100vh - 105px);
+    overflow-y: auto;
+    z-index: 999;
+    box-sizing: border-box;
+}
+
+.sidebar-section { margin-bottom: 22px; }
+
+.sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7b8580;
+    letter-spacing: 0.8px;
+    padding: 0 13px 8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #202428;
+    padding: 12px 13px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar-link i { width: 20px; text-align: center; font-size: 16px; }
+.sidebar-link:hover { background: #eef8f1; color: #087a3d; }
+.sidebar-link.active { background: #087a3d; color: white; font-weight: 600; }
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e4e8e5;
+}
+
+.sidebar-logout {
+    width: 100%;
+    border: none;
+    background: white;
+    color: #202428;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+}
+
+.sidebar-logout:hover { background: #fff1f1; color: #c62828; }
+
+
+/* ==================================================
+   MAIN CONTENT — standard values
+================================================== */
+
+.main-content {
+    flex: 1;
+    padding: 30px 32px;
+    background: #f5f7f6;
+    overflow-x: hidden;
+    margin-left: 250px;
+    min-height: calc(100vh - 105px);
+}
+
+/* ==================================================
+   PAGE HEADING
+================================================== */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.heading-text h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #202428;
+    margin-bottom: 4px;
+}
+
+.heading-text p { color: #73787d; font-size: 13px; }
+
+/* ==================================================
+   EXPIRATION INFO BOX
+================================================== */
+
+.expiration-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff8df;
+    border: 1px solid #f1d77a;
+    border-radius: 10px;
+    padding: 12px 17px;
+    min-width: 260px;
+}
+
+.expiration-info > i { color: #d99b00; font-size: 22px; }
+.expiration-info div { display: flex; flex-direction: column; gap: 3px; }
+.expiration-info strong { font-size: 13px; color: #735600; }
+.expiration-info span   { font-size: 11px; color: #887545; }
+
+/* ==================================================
+   FILTER SECTION — standard gap/margin
+================================================== */
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 500px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a948e;
+    font-size: 13px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #dce3df;
+    background: white;
+    border-radius: 7px;
+    padding: 0 15px 0 40px;
+    outline: none;
+    font-size: 13px;
+    color: #333;
+}
+
+.search-box input:focus { border-color: #087a3d; box-shadow: 0 0 0 3px rgba(8,122,61,0.08); }
+
+.filter-select {
+    height: 36px;
+    min-width: 165px;
+    border: 1px solid #dce3df;
+    background: white;
+    border-radius: 7px;
+    padding: 0 12px;
+    color: #4d5751;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* ==================================================
+   TABLE CARD — standard border-radius
+================================================== */
+
+.table-card {
+    background: white;
+    border: 1px solid #e2e8e4;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 0;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e9eeeb;
+}
+
+.table-header h3 { font-size: 14px; font-weight: 600; color: #26332c; }
+.table-header p  { font-size: 12px; color: #87918b; margin-top: 2px; }
+
+.item-count {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #edf8f1;
+    color: #087a3d;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.table-container { width: 100%; overflow-x: auto; }
+
+table { width: 100%; min-width: 1050px; border-collapse: collapse; }
+thead { background: #f1f8f3; }
+
+th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #52605a;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e5e7e6;
+}
+
+td {
+    padding: 10px 14px;
+    border-top: 1px solid #edf0ee;
+    font-size: 13px;
+    color: #5d6862;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+tbody tr:hover { background: #fafdfb; }
+
+/* ITEM NAME */
+.item-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-name strong { color: #27342d; font-size: 13px; }
+
+.item-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.item-icon.medicine { background: #e9f6ed; color: #087a3d; }
+.item-icon.supply   { background: #eef5f8; color: #39758b; }
+
+/* DAYS LEFT BADGES */
+.days-left {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.days-left.safe     { background: #e8f6ec; color: #087a3d; }
+.days-left.warning  { background: #fff4ce; color: #9a7100; }
+.days-left.critical { background: #fff0df; color: #c56600; }
+.days-left.today    { background: #ffe5e5; color: #c62828; }
+.days-left.expired  { background: #f2eeee; color: #8a3c3c; }
+
+/* STATUS BADGES */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge.safe     { background: #e8f6ec; color: #087a3d; }
+.status-badge.warning  { background: #fff4ce; color: #9a7100; }
+.status-badge.critical { background: #fff0df; color: #c56600; }
+.status-badge.today    { background: #ffe5e5; color: #c62828; }
+.status-badge.expired  { background: #f2eeee; color: #8a3c3c; }
+
+/* ACTION BUTTONS */
+.view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #cfe2d5;
+    background: white;
+    color: #087a3d;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    height: 36px;
+}
+
+.view-btn:hover {
+    background: #087a3d;
+    color: white;
+    border-color: #087a3d;
+}
+
+/* TOAST — CENTERED */
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    z-index: 99999;
+    background: #252a2d;
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.28);
+    font-size: 14px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    min-width: 240px;
+    max-width: 380px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 950px) {
+    .hospital-header { padding: 0 20px; }
+    .hospital-title h1 { font-size: 20px; }
+    .hospital-title p { font-size: 12px; }
+    .account-area { right: 20px; }
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+}
+
+@media (max-width: 700px) {
+    .hospital-header { height: auto; min-height: 90px; padding: 10px 15px; }
+    .hospital-brand { margin-right: 170px; gap: 10px; }
+    .hospital-logo { width: 48px; height: 48px; }
+    .hospital-title h1 { font-size: 15px; }
+    .hospital-title p { font-size: 10px; }
+    .account-area { right: 12px; }
+    .profile-picture { width: 30px; height: 30px; font-size: 13px; }
+    .profile-information strong { font-size: 11px; }
+    .profile-information span { font-size: 9px; }
+    .logout-btn { height: 26px; padding: 0 8px; font-size: 10px; }
+    .expiration-info { display: none; }
+    .filter-section { flex-wrap: wrap; }
+    .search-box { max-width: 100%; flex-basis: 100%; }
+}
+
+@media (max-width: 800px) {
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+    /* removed: handled by responsive.css */
+}
+
+/* ==================================================
+   PAGE DATE WIDGET
+================================================== */
+
+.page-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #e1e4e2;
+    border-bottom: 3px solid #07803f;
+    border-radius: 8px;
+    padding: 0 14px;
+    height: 38px;
+    font-size: 13px;
+    color: #333;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+.page-date i { font-size: 15px; color: #555; }
+
+.heading-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ==================================================
+   PAGINATION
+================================================== */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-top: 1px solid #edf0ee;
+    color: #7c8680;
+    font-size: 12px;
+}
+
+.pagination div { display: flex; align-items: center; gap: 5px; }
+
+.pagination button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dce3df;
+    background: white;
+    color: #59645e;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.pagination button:hover { border-color: #087a3d; color: #087a3d; }
+.pagination button.active { background: #087a3d; color: white; border-color: #087a3d; }
+
+/* ==================================================
+   VIEW MODAL — standard padding / border-radius
+================================================== */
+
+.stock-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.38);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.stock-modal-backdrop.show { display: flex; }
+
+.stock-modal {
+    background: white;
+    border-radius: 12px;
+    width: min(480px, 100%);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.stock-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.stock-modal-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #087a3d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stock-modal-close {
+    border: 0;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+}
+
+.stock-modal-body { padding: 16px 28px 24px; }
+
+.stock-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+}
+
+.stock-detail-row:last-child { border-bottom: none; }
+.stock-detail-label { color: #777; font-weight: 500; }
+.stock-detail-value { color: #222; font-weight: 600; text-align: right; }
+
+.stock-modal-footer {
+    padding: 14px 28px 24px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ==================================================
+   EXPIRING SUMMARY MINI CARDS — standard values
+================================================== */
+
+.exp-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.exp-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e1e4e2;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.exp-card p   { font-size: 12px; color: #777; margin-bottom: 4px; }
+.exp-card h3  { font-size: 24px; font-weight: 700; margin-bottom: 2px; }
+.exp-card span { font-size: 11px; color: #999; }
+
+.exp-card-icon {
+    width: 52px; height: 52px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+}
+
+.exp-card-warning  { border-left: 4px solid #e99a00; }
+.exp-card-warning h3 { color: #e99a00; }
+.exp-icon-warning  { background: #fff4dc; color: #e99a00; }
+
+.exp-card-expired  { border-left: 4px solid #e12d22; }
+.exp-card-expired h3 { color: #e12d22; }
+.exp-card-expired .exp-card-icon { background: #fde9e7; color: #e12d22; }
+
+.exp-card-outstock { border-left: 4px solid #c52e26; }
+.exp-card-outstock h3 { color: #c52e26; }
+.exp-icon-outstock { background: #fde9e7; color: #c52e26; }
+
+.exp-card-lowstock { border-left: 4px solid #d58c00; }
+.exp-card-lowstock h3 { color: #d58c00; }
+.exp-icon-lowstock { background: #fff4dc; color: #d58c00; }
+
+@media (max-width: 1100px) { .exp-summary { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { .exp-summary { grid-template-columns: 1fr; } }
+
+/* ==================================================
+   STOCK ALERT BADGE
+================================================== */
+
+.stock-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.out-stock-alert { background: #fde7e5; color: #c52e26; border: 1px solid #f5c6c3; }
+.low-stock-alert { background: #fff2d8; color: #ad7200; border: 1px solid #f0dfa0; }
+.in-stock-alert  { background: #e4f4e9; color: #267347; border: 1px solid #b8e0c4; }
+
+/* ==================================================
+   ITEM NAME WITH ICON
+================================================== */
+
+.item-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-name-cell strong { color: #1a2620; font-size: 13px; }
+
+.item-icon-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.item-icon-sm.medicine { background: #e9f6ed; color: #087a3d; }
+.item-icon-sm.supply   { background: #eef5f8; color: #39758b; }
+.item-icon-sm.ppe      { background: #f0eeff; color: #6746c3; }
+
+/* ==================================================
+   QUANTITY COLORS
+================================================== */
+
+.qty-normal { color: #1a2620; font-weight: 600; }
+.qty-low    { color: #d58c00; font-weight: 700; }
+.qty-out    { color: #c52e26; font-weight: 700; }
+
+/* ==================================================
+   ALERT BADGES
+================================================== */
+
+.alert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.alert-lowstock  { background: #fff2d8; color: #ad7200; border: 1px solid #f0dfa0; }
+.alert-expiring  { background: #fff4ce; color: #9a7100; border: 1px solid #f0e098; }
+.alert-expired   { background: #f2eeee; color: #8a3c3c; border: 1px solid #e0d0d0; }
+.alert-outstock  { background: #fde7e5; color: #c52e26; border: 1px solid #f5c6c3; }
+
+/* ==================================================
+   INVENTORY RECOMMENDATION
+================================================== */
+
+.inv-recommendation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 22px;
+    background: #f7f9f8;
+    border-top: 1px solid #e9eeeb;
+    font-size: 12px;
+}
+
+.inv-recommendation i { color: #087a3d; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.inv-recommendation strong { display: block; color: #1a2620; font-size: 13px; margin-bottom: 4px; }
+.inv-recommendation p { color: #6b7470; line-height: 1.5; }
+
+/* An item can have several alerts at once (e.g. Expired + Low Stock) */
+.status-stack { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+/* =====================================================
+   MOBILE LAYOUT FIX — overrides 105px desktop header
+   height for phone/tablet (header shrinks to 72px)
+   ===================================================== */
+@media (max-width: 900px) {
+    .body-container,
+    .main-layout,
+    .page-layout,
+    .layout-wrapper {
+        padding-top: 72px !important;
+        min-height: calc(100dvh - 72px) !important;
+    }
+    .main-content,
+    .content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 16px !important;
+    }
+}
+@media (max-width: 480px) {
+    .main-content,
+    .content {
+        padding: 12px !important;
+    }
+}

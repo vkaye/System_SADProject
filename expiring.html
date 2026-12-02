@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expiring Items | Sta. Elena District Hospital</title>
+    <link rel="icon" type="image/png" href="images/hospital-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="expiring.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="date.css">
+    <link rel="stylesheet" href="responsive.css">
+    <script src="access-control.js"></script>
+    <link rel="stylesheet" href="dashboard_style.css">
+    <style>
+        /* Summary cards - rounded outlined shape (same style as dashboard cards) */
+        .exp-summary {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 18px !important;
+        }
+
+        .exp-summary .exp-card {
+            --card-color: #2f6fd6;
+            --card-tint: #e8f0fd;
+            display: flex !important;
+            align-items: center !important;
+            gap: 14px !important;
+            min-height: 108px;
+            padding: 14px 26px !important;
+            background: #ffffff !important;
+            border: 2px solid var(--card-color) !important;
+            border-radius: 60px !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        .exp-summary .exp-card .exp-card-icon {
+            width: 46px !important;
+            height: 46px !important;
+            flex-shrink: 0;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 50% !important;
+            font-size: 20px !important;
+            background: var(--card-tint) !important;
+            color: var(--card-color) !important;
+        }
+
+        .exp-summary .exp-card p {
+            margin: 0 0 4px !important;
+            font-size: 13px !important;
+            color: #4a5056 !important;
+        }
+
+        .exp-summary .exp-card h3 {
+            margin: 0 0 4px !important;
+            font-size: 24px !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+            color: var(--card-color) !important;
+        }
+
+        .exp-summary .exp-card span {
+            font-size: 12px !important;
+            color: #6b7280 !important;
+        }
+
+        .exp-summary .exp-card-warning  { --card-color: #2f6fd6; --card-tint: #e8f0fd; }
+        .exp-summary .exp-card-expired  { --card-color: #b71c1c; --card-tint: #fbe9e9; }
+        .exp-summary .exp-card-outstock { --card-color: #e53935; --card-tint: #fde8e8; }
+        .exp-summary .exp-card-lowstock { --card-color: #f09a00; --card-tint: #fff3dc; }
+
+        @media (max-width: 1200px) {
+            .exp-summary { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+
+        @media (max-width: 600px) {
+            .exp-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+            }
+
+            .exp-summary .exp-card {
+                min-height: 108px;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 10px !important;
+                padding: 12px !important;
+                border-radius: 999px !important;
+            }
+
+            .exp-summary .exp-card .exp-card-icon {
+                width: 36px !important;
+                height: 36px !important;
+                font-size: 16px !important;
+            }
+
+            .exp-summary .exp-card > div:last-child { min-width: 0; }
+            .exp-summary .exp-card p { font-size: 12px !important; line-height: 1.25; }
+            .exp-summary .exp-card h3 { font-size: 22px !important; }
+            .exp-summary .exp-card span {
+                display: block;
+                font-size: 10px !important;
+                line-height: 1.3;
+                overflow-wrap: anywhere;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <!-- HOSPITAL HEADER -->
+    <header class="hospital-header">
+        <div class="hospital-brand">
+            <img src="images/hospital-logo.png" onerror="this.style.display='none'"
+                 alt="Sta. Elena District Hospital Logo" class="hospital-logo">
+            <div class="hospital-title">
+                <h1>Sta. Elena District Hospital</h1>
+                <p>Digital Inventory Management System</p>
+            </div>
+        </div>
+        <div class="account-area">
+            <div class="profile">
+                <div class="profile-picture"><i class="fa-solid fa-user"></i></div>
+                <div class="profile-information">
+                    <strong id="profileName">—</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="body-container">
+
+        <!-- SIDEBAR -->
+                        <aside class="sidebar">
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">MAIN</div>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">INVENTORY MANAGEMENT</div>
+                <a href="stockout.html" class="sidebar-link">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Stock Out</span>
+                </a>
+                <a href="expiring.html" class="sidebar-link active">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">MONITORING</div>
+                <a href="report.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">SYSTEM</div>
+                <a href="myprofile.html" class="sidebar-link">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="user.html" class="sidebar-link admin-users-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="sidebar-logout" id="sidebarLogout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+                <div class="heading-text">
+                    <h2>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Expiring Items
+                    </h2>
+                    <p>Monitor medicines and supplies approaching or past their expiration date.</p>
+                </div>
+                <div class="heading-right">
+                    <div class="page-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="currentDate">Loading...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUMMARY MINI CARDS -->
+            <section class="exp-summary">
+                <div class="exp-card exp-card-warning">
+                    <div class="exp-card-icon exp-icon-warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <p>Expiring Soon</p>
+                        <h3 id="countExpiring">—</h3>
+                        <span>Within 30 days</span>
+                    </div>
+                </div>
+                <div class="exp-card exp-card-expired">
+                    <div class="exp-card-icon"><i class="fa-regular fa-calendar-xmark"></i></div>
+                    <div>
+                        <p>Expired</p>
+                        <h3 id="countExpired">—</h3>
+                        <span>Requires action</span>
+                    </div>
+                </div>
+                <div class="exp-card exp-card-outstock">
+                    <div class="exp-card-icon exp-icon-outstock"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <div>
+                        <p>Out of Stock</p>
+                        <h3 id="countOutStock">—</h3>
+                        <span>Needs restocking</span>
+                    </div>
+                </div>
+                <div class="exp-card exp-card-lowstock">
+                    <div class="exp-card-icon exp-icon-lowstock"><i class="fa-solid fa-arrow-down"></i></div>
+                    <div>
+                        <p>Low Stock</p>
+                        <h3 id="countLowStock">—</h3>
+                        <span>Below reorder level</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEARCH AND FILTER -->
+            <section class="filter-section expiry-filters">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search item, generic name, batch..." oninput="filterItems()">
+                </div>
+
+                <select class="filter-select" id="alertFilter" onchange="filterItems()">
+                    <option value="all">All Alerts</option>
+                    <option value="Low Stock">Low Stock</option>
+                    <option value="Out of Stock">Out of Stock</option>
+                    <option value="expiring">Expiring Soon</option>
+                    <option value="expired">Expired</option>
+                </select>
+
+                <select class="filter-select" id="categoryFilter" onchange="filterItems()">
+                    <option value="all">All Categories</option>
+                    <option value="Medicine">Medicine</option>
+                    <option value="Medical Supplies">Medical Supplies</option>
+                </select>
+
+                <select class="filter-select" id="expSort" onchange="filterItems()">
+                    <option value="asc">Sort A–Z</option>
+                    <option value="desc">Sort Z–A</option>
+                </select>
+            </section>
+
+            <!-- TABLE -->
+            <section class="table-card">
+                <div class="table-header">
+                    <div>
+                        <h3>Expiration Monitoring</h3>
+                        <p>Items requiring expiration monitoring</p>
+                    </div>
+                    <div class="item-count">
+                        <i class="fa-solid fa-box"></i>
+                        <span id="itemCount">0 Items</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="th-sort" data-sort="item_name">Item Name <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="generic_name">Generic Name <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="batch_no">Batch No. <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="quantity">Quantity <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="expiration_date">Expiration Date <span class="sort-ind"></span></th>
+                                <th class="th-sort" data-sort="status">Alert <span class="sort-ind"></span></th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTable"><tr><td colspan="7" style="text-align:center;padding:24px;">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="pagination">
+                    <span id="expPageInfo">Loading…</span>
+                    <div>
+                        <button id="expPrev">&#8249;</button>
+                        <button class="active" data-page="1">1</button>
+                        <button data-page="2">2</button>
+                        <button data-page="3">3</button>
+                        <button id="expNext">&#8250;</button>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<div class="assistant-widget">
+    <section id="assistantPanel" class="panel assistant-panel" aria-labelledby="assistantTitle" hidden>
+        <div class="assistant-header">
+            <div class="assistant-avatar" aria-hidden="true"><img src="images/AI.png" alt="MedAssist AI" style="width:100%;height:100%;object-fit:contain;"></div>
+            <div class="assistant-heading">
+                <h2 id="assistantTitle">MedAssist</h2>
+                <span>AI Inventory Assistant ng Sta. Elena District Hospital</span>
+            </div>
+            <button type="button" id="assistantRefresh" class="assistant-icon-button" aria-label="Refresh inventory data" title="Refresh inventory data">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button type="button" id="assistantClose" class="assistant-icon-button" aria-label="Close chat" title="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers are based on the inventory data in this system.</p>
+        <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="assistant-message assistant-message-bot">Hi! I'm MedAssist. Ask me about stock levels, expiring items, or say 'add' / 'release' to manage inventory.</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-assistant-prompt="Which items are low stock?">Low stock</button>
+            <button type="button" data-assistant-prompt="Which items are expiring soon?">Expiring soon</button>
+            <button type="button" data-assistant-prompt="How many items are out of stock?">Out of stock</button>
+        </div>
+        <form id="assistantForm" class="assistant-form">
+            <label class="sr-only" for="assistantInput">Ask about inventory</label>
+            <input id="assistantInput" type="text" maxlength="200" autocomplete="off" placeholder="Ask about your inventory..." required>
+            <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+    <button type="button" id="assistantToggle" class="assistant-launcher" aria-label="Open MedAssist, AI Inventory Assistant" aria-expanded="false" aria-controls="assistantPanel">
+        <img src="images/AI.png" alt="MedAssist AI" aria-hidden="true" class="launcher-robot-img">
+        <span class="assistant-online-dot" aria-hidden="true"></span>
+    </button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- VIEW MODAL -->
+<div id="expModal" class="stock-modal-backdrop">
+  <div class="stock-modal">
+    <div class="stock-modal-header">
+      <h3><i class="fa-solid fa-eye"></i> Item Details</h3>
+      <button class="stock-modal-close" id="expModalClose">&times;</button>
+    </div>
+    <div class="stock-modal-body" id="expModalBody"></div>
+    <div class="stock-modal-footer">
+      <button class="view-btn" id="expModalOk">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+<script src="responsive.js"></script>
+
+
+
+</body>
+</html>

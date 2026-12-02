@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Sta. Elena District Hospital</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/hospital-logo.png">
+    <!-- CSS -->
+    <link rel="stylesheet" href="myprofile.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="date.css">
+     <link rel="stylesheet" href="responsive.css">
+    <style>.profile-role #profileRole{display:inline !important}</style>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="access-control.js"></script>
+    <script src="profile-photo.js"></script>
+    <script src="responsive.js"></script>
+
+    <link rel="stylesheet" href="dashboard_style.css">
+</head>
+
+<body>
+
+
+<!-- ==================================================
+     HOSPITAL HEADER
+================================================== -->
+
+<header class="hospital-header">
+
+    <div class="hospital-brand">
+
+        <img src="images/hospital-logo.png"
+             alt="Sta. Elena District Hospital Logo"
+             class="hospital-logo">
+
+        <div class="hospital-title">
+            <h1>Sta. Elena District Hospital</h1>
+            <p>Digital Inventory Management System</p>
+        </div>
+
+    </div>
+
+
+    <div class="account-area">
+
+        <div class="profile">
+
+            <!-- PROFILE PHOTO -->
+            <div class="profile-picture" id="headerProfilePicture">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="profile-information">
+
+                <!-- NAME -->
+                <strong id="profileHeaderName">
+                    Loading...
+                </strong>
+
+                <!-- ROLE -->
+                <span id="profileHeaderRole">
+                    Loading...
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==================================================
+     MAIN LAYOUT
+================================================== -->
+
+<div class="main-layout">
+
+
+    <!-- ==================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+        <nav class="sidebar-nav">
+
+
+            <!-- MAIN -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">MAIN</div>
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span>Inventory</span>
+                </a>
+            </div>
+
+            <!-- INVENTORY MANAGEMENT -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">INVENTORY MANAGEMENT</div>
+                <a href="stockout.html" class="sidebar-link">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Stock Out</span>
+                </a>
+                <a href="expiring.html" class="sidebar-link">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alerts</span>
+                </a>
+            </div>
+
+            <!-- MONITORING -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">MONITORING</div>
+                <a href="report.html" class="sidebar-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+            <!-- SYSTEM -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">SYSTEM</div>
+                <a href="myprofile.html" class="sidebar-link active">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="user.html" class="sidebar-link admin-users-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button type="button" class="sidebar-logout" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h2>My Profile</h2>
+
+                <p>
+                    Manage your account information and profile settings.
+                </p>
+
+            </div>
+
+            <div class="page-date">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <span id="currentDate">
+                    Loading...
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             PROFILE LAYOUT
+        ================================================== -->
+
+        <div class="profile-layout">
+
+
+            <!-- ==================================================
+                 PROFILE CARD
+            ================================================== -->
+
+            <section class="profile-card">
+
+                <div class="profile-top">
+
+
+                    <!-- PROFILE AVATAR -->
+
+                    <div class="profile-photo-wrapper">
+
+                        <div class="profile-avatar"
+                             id="profileAvatar"
+                             title="Change profile photo">
+
+                            <i class="fa-solid fa-user"
+                               id="profileAvatarIcon"></i>
+
+                            <!-- Hidden file input -->
+
+                            <input type="file"
+                                   id="profilePhotoInput"
+                                   accept="image/*"
+                                   style="display:none;">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-name">
+
+                        <!-- ACTUAL USER NAME -->
+                        <h3 id="profileName">
+                            Loading...
+                        </h3>
+
+                        <p>
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Active Account
+
+                        </p>
+
+                        <!-- Profile photo actions — clear buttons for add/change and remove -->
+                        <div class="profile-photo-actions" id="profilePhotoActions">
+                            <button type="button"
+                                    class="change-photo-btn"
+                                    id="addChangePhotoBtn"
+                                    title="Upload or change your profile photo">
+                                <i class="fa-solid fa-camera"></i>
+                                <span id="addChangePhotoLabel">Add Photo</span>
+                            </button>
+                            <button type="button"
+                                    class="remove-photo-btn"
+                                    id="removePhotoBtn"
+                                    title="Remove your profile photo"
+                                    style="display:none;">
+                                <i class="fa-solid fa-trash-can"></i>
+                                Remove Photo
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="profile-role">
+
+                    <span class="role-label">
+                        ROLE
+                    </span>
+
+                    <span class="role-badge"
+                          id="profileRoleBadge">
+
+                        <i id="profileRoleIcon"
+                           class="fa-solid fa-user"></i>
+
+                        <span id="profileRole">
+                            Loading...
+                        </span>
+
+                    </span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 PERSONAL INFORMATION
+            ================================================== -->
+
+            <section class="content-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+
+                            <i class="fa-solid fa-user"></i>
+
+                            Personal Information
+
+                        </h3>
+
+                        <p>
+                            Your basic account information.
+                        </p>
+
+                    </div>
+
+
+                    <button class="edit-btn"
+                            onclick="enableEditing()">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit Profile
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- FORM -->
+
+                <div class="form-grid">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="fullName"
+                               value=""
+                               disabled>
+
+                    </div>
+
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input type="text"
+                               id="username"
+                               value=""
+                               disabled>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               value="inventory@staelenahospital.gov.ph"
+                               disabled>
+
+                    </div>
+
+
+
+                    <!-- CONTACT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Contact Number
+                        </label>
+
+                        <input type="text"
+                               id="contact"
+                               value="09XX XXX XXXX"
+                               disabled>
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions"
+                     id="formActions">
+
+                    <button class="cancel-btn"
+                            onclick="cancelEditing()">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button class="save-btn"
+                            onclick="saveProfile()">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 ACCOUNT INFORMATION
+            ================================================== -->
+
+            <section class="content-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Account Information
+
+                        </h3>
+
+                        <p>
+                            Information about your system account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="account-info-grid">
+
+
+                    <!-- ACCOUNT STATUS -->
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Account Status
+                        </span>
+
+                        <strong class="status-active">
+
+                            <i class="fa-solid fa-circle"></i>
+
+                            Active
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- USER ROLE -->
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            User Role
+                        </span>
+
+                        <strong id="accountRole">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- ACCOUNT CREATED -->
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Account Created
+                        </span>
+
+                        <strong id="accountCreated">—</strong>
+
+                    </div>
+
+
+
+                    <!-- LAST LOGIN -->
+
+                    <div class="info-box">
+
+                        <span class="info-label">
+                            Last Login
+                        </span>
+
+                        <strong id="lastLogin">—</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================================
+                 SECURITY
+            ================================================== -->
+
+            <section class="content-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Security
+
+                        </h3>
+
+                        <p>
+                            Manage your account security.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="security-row">
+
+
+                    <div class="security-icon">
+
+                        <i class="fa-solid fa-key"></i>
+
+                    </div>
+
+
+
+                    <div class="security-info">
+
+                        <h4>
+                            Password
+                        </h4>
+
+                        <p>
+                            Last changed 30 days ago
+                        </p>
+
+                    </div>
+
+
+
+                    <button class="change-password-btn"
+                            onclick="changePassword()">
+
+                        Change Password
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 Sta. Elena District Hospital |
+
+        Digital Inventory Management System
+
+    </p>
+
+</footer>
+
+
+
+<!-- ==================================================
+     PAGE-SPECIFIC JAVASCRIPT
+================================================== -->
+
+<script>
+
+    const editableFields = [
+        "fullName", "email", "contact"
+    ];
+
+    let originalProfile = {};
+
+
+    function getProfileValues() {
+
+        return Object.fromEntries(
+            editableFields.map(id => [
+                id,
+                document.getElementById(id).value
+            ])
+        );
+
+    }
+
+
+    function setEditingState(isEditing) {
+
+        editableFields.forEach(id => {
+
+            document.getElementById(id).disabled =
+                !isEditing;
+
+        });
+
+
+        document.querySelector(".edit-btn").style.display =
+            isEditing ? "none" : "inline-flex";
+
+
+        document.getElementById("formActions").style.display =
+            isEditing ? "flex" : "none";
+
+    }
+
+
+
+    /* ==========================================
+       CURRENT DATE
+    ========================================== */
+
+    function updateDate() {
+
+        const today = new Date();
+
+        const options = {
+            year: "numeric",
+            month: "long",
+            day: "2-digit"
+        };
+
+        document.getElementById("currentDate").textContent =
+            today.toLocaleDateString("en-US", options);
+
+    }
+
+    updateDate();
+
+
+
+    /* ==========================================
+       ENABLE PROFILE EDITING
+    ========================================== */
+
+    function enableEditing() {
+
+        originalProfile = getProfileValues();
+
+        setEditingState(true);
+
+        document.getElementById("fullName").disabled = false;
+
+        document.getElementById("email").disabled = false;
+
+        document.getElementById("contact").disabled = false;
+
+
+        document.getElementById("fullName").focus();
+
+
+        document.querySelector(".edit-btn").style.display =
+            "none";
+
+
+        document.getElementById("formActions").style.display =
+            "flex";
+
+    }
+
+
+
+    /* ==========================================
+       CANCEL EDITING
+    ========================================== */
+
+    function cancelEditing() {
+
+        editableFields.forEach(id => {
+
+            document.getElementById(id).value =
+                originalProfile[id] || "";
+
+        });
+
+
+        document.getElementById("fullName").disabled = true;
+
+        document.getElementById("email").disabled = true;
+
+        document.getElementById("contact").disabled = true;
+
+
+        document.querySelector(".edit-btn").style.display =
+            "inline-flex";
+
+
+        document.getElementById("formActions").style.display =
+            "none";
+
+    }
+
+
+
+    /* ==========================================
+       SAVE PROFILE
+    ========================================== */
+
+    async function saveProfile() {
+        const v = getProfileValues();
+        const name = v.fullName.trim();
+        const email = v.email.trim();
+        const contact = v.contact.trim();
+
+        if (!name) {
+            showSuccessToast("Please enter your full name.");
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showSuccessToast("Please enter a valid email address.");
+            return;
+        }
+
+        const btn = document.querySelector(".save-btn");
+        if (btn) btn.disabled = true;
+
+        const { error } = await sb.rpc("update_my_profile", {
+            p_full_name: name,
+            p_email: email,
+            p_contact: contact
+        });
+
+        if (btn) btn.disabled = false;
+
+        if (error) {
+            console.error(error);
+            showSuccessToast("Failed to update profile. Please try again.");
+            return;
+        }
+
+        currentProfile = Object.assign({}, currentProfile, { full_name: name, email: email, contact: contact });
+        cacheProfile(currentProfile);
+
+        document.getElementById("profileName").textContent = name;
+        document.getElementById("profileHeaderName").textContent = name;
+
+        originalProfile = { fullName: name, email: email, contact: contact };
+        showSuccessToast("Profile information updated successfully.");
+        cancelEditing();
+    }
+
+    /* ==========================================
+       CHANGE PASSWORD
+    ========================================== */
+
+    function changePassword() {
+
+        let modal =
+            document.getElementById("changePassModal");
+
+
+        if (!modal) {
+
+            modal = document.createElement("div");
+
+            modal.id = "changePassModal";
+
+            modal.style.cssText =
+                "display:flex;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);align-items:center;justify-content:center;";
+
+
+            modal.innerHTML = `
+
+                <div style="background:white;border-radius:12px;width:min(400px,90%);box-shadow:0 15px 45px rgba(0,0,0,.25);overflow:hidden;">
+
+                    <div style="padding:24px 24px 12px;">
+
+                        <h3 style="font-size:15px;color:#087a3d;margin:0 0 14px;display:flex;align-items:center;gap:8px;">
+
+                            <i class="fa-solid fa-key"></i>
+
+                            Change Password
+
+                        </h3>
+
+
+                        <div style="margin-bottom:10px;">
+
+                            <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:5px;">
+
+                                New Password
+
+                            </label>
+
+
+                            <input id="newPassInput"
+                                   type="password"
+                                   placeholder="Minimum 8 characters"
+                                   style="width:100%;height:40px;border:1px solid #dfe4e1;border-radius:7px;padding:0 12px;font-size:13px;outline:none;box-sizing:border-box;">
+
+                        </div>
+
+
+                        <div>
+
+                            <label style="font-size:12px;font-weight:600;color:#555;display:block;margin-bottom:5px;">
+
+                                Confirm Password
+
+                            </label>
+
+
+                            <input id="confirmPassInput"
+                                   type="password"
+                                   placeholder="Re-enter new password"
+                                   style="width:100%;height:40px;border:1px solid #dfe4e1;border-radius:7px;padding:0 12px;font-size:13px;outline:none;box-sizing:border-box;">
+
+                        </div>
+
+
+                        <p id="passError"
+                           style="color:#c52e26;font-size:12px;margin:8px 0 0;display:none;">
+                        </p>
+
+                    </div>
+
+
+                    <div style="display:flex;justify-content:flex-end;gap:10px;padding:12px 24px 20px;">
+
+                        <button id="changePassCancel"
+                                style="background:#eef1ef;border:0;border-radius:7px;padding:9px 20px;cursor:pointer;font-size:13px;color:#444;">
+
+                            Cancel
+
+                        </button>
+
+
+                        <button id="changePassOk"
+                                style="background:#087a3d;border:0;border-radius:7px;padding:9px 20px;cursor:pointer;font-size:13px;color:white;font-weight:600;">
+
+                            Save
+
+                        </button>
+
+                    </div>
+
+                </div>`;
+
+            document.body.appendChild(modal);
+
+
+            modal.querySelector("#changePassCancel")
+                .addEventListener("click", () => {
+
+                    modal.style.display = "none";
+
+                });
+
+
+            modal.addEventListener("click", e => {
+
+                if (e.target === modal) {
+
+                    modal.style.display = "none";
+
+                }
+
+            });
+
+
+            modal.querySelector("#changePassOk")
+                .addEventListener("click", async () => {
+                    const np = document.getElementById("newPassInput").value;
+                    const cp = document.getElementById("confirmPassInput").value;
+                    const err = document.getElementById("passError");
+                    const fail = (msg) => {
+                        err.textContent = msg;
+                        err.style.display = "block";
+                    };
+
+                    if (np.length < 8) return fail("Password must be at least 8 characters.");
+                    if (np !== cp) return fail("Passwords do not match.");
+
+                    const okBtn = document.getElementById("changePassOk");
+                    okBtn.disabled = true;
+                    const { error } = await sb.auth.updateUser({ password: np });
+                    okBtn.disabled = false;
+
+                    if (error) return fail(error.message || "Could not change password.");
+
+                    modal.style.display = "none";
+                    document.getElementById("newPassInput").value = "";
+                    document.getElementById("confirmPassInput").value = "";
+                    err.style.display = "none";
+                    showSuccessToast("Password changed successfully.");
+                });
+        }
+
+
+        document.getElementById("newPassInput").value = "";
+
+        document.getElementById("confirmPassInput").value = "";
+
+        document.getElementById("passError").style.display = "none";
+
+        modal.style.display = "flex";
+
+
+        setTimeout(
+            () => document.getElementById("newPassInput")?.focus(),
+            100
+        );
+
+    }
+
+
+
+    function showSuccessToast(msg) {
+
+        let el =
+            document.getElementById("profileToast");
+
+
+        if (!el) {
+
+            el = document.createElement("div");
+
+            el.id = "profileToast";
+
+            el.style.cssText =
+                "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.85);z-index:99999;background:#252a2d;color:#fff;padding:16px 28px;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.28);font-size:14px;text-align:center;opacity:0;pointer-events:none;min-width:240px;max-width:380px;transition:opacity .25s ease,transform .25s ease;";
+
+
+            document.body.appendChild(el);
+
+        }
+
+
+        el.textContent = msg;
+
+        el.style.opacity = "1";
+
+        el.style.transform =
+            "translate(-50%,-50%) scale(1)";
+
+
+        clearTimeout(window.__profileToast);
+
+
+        window.__profileToast = setTimeout(() => {
+
+            el.style.opacity = "0";
+
+            el.style.transform =
+                "translate(-50%,-50%) scale(0.85)";
+
+        }, 2600);
+
+    }
+
+
+
+    /* ==========================================
+       LOGOUT
+    ========================================== */
+
+    function showLogoutConfirm(onConfirm) {
+
+        let modal =
+            document.getElementById("logoutConfirmModal");
+
+
+        if (!modal) {
+
+            modal = document.createElement("div");
+
+            modal.id = "logoutConfirmModal";
+
+            modal.style.cssText =
+                "display:flex;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);align-items:center;justify-content:center;";
+
+
+            modal.innerHTML = `
+
+                <div style="background:white;border-radius:12px;width:min(380px,90%);box-shadow:0 15px 45px rgba(0,0,0,.25);overflow:hidden;">
+
+                    <div style="padding:24px 24px 10px;">
+
+                        <p style="font-size:15px;color:#222;font-weight:500;margin:0;">
+
+                            Are you sure you want to logout?
+
+                        </p>
+
+                    </div>
+
+
+                    <div style="display:flex;justify-content:flex-end;gap:10px;padding:12px 24px 20px;">
+
+                        <button id="logoutConfirmCancel"
+                                style="background:#eef1ef;border:0;border-radius:7px;padding:9px 20px;cursor:pointer;font-size:13px;color:#444;">
+
+                            Cancel
+
+                        </button>
+
+
+                        <button id="logoutConfirmOk"
+                                style="background:#087a3d;border:0;border-radius:7px;padding:9px 20px;cursor:pointer;font-size:13px;color:white;font-weight:600;">
+
+                            OK
+
+                        </button>
+
+                    </div>
+
+                </div>`;
+
+
+            document.body.appendChild(modal);
+
+
+            modal.querySelector("#logoutConfirmCancel")
+                .addEventListener("click", () => {
+
+                    modal.style.display = "none";
+
+                });
+
+
+            modal.addEventListener("click", e => {
+
+                if (e.target === modal) {
+
+                    modal.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+        else {
+
+            modal.style.display = "flex";
+
+        }
+
+
+        modal.querySelector("#logoutConfirmOk").onclick =
+            () => {
+
+                modal.style.display = "none";
+
+                onConfirm();
+
+            };
+
+    }
+
+
+
+    function logout() {
+        showLogoutDialog();
+    }
+
+
+    /* ==========================================
+       LOAD PROFILE FROM SUPABASE
+    ========================================== */
+    let currentProfile = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const me = await ensureAuth();
+        if (!me) return;
+        currentProfile = me;
+
+        const roleNames = { admin: "Administrator", inventory_manager: "Inventory Manager", staff: "Staff" };
+        const roleIcons = { admin: "fa-user-shield", inventory_manager: "fa-boxes-stacked", staff: "fa-user" };
+        const roleName = roleNames[me.role] || "Staff";
+        const name = me.full_name || me.username;
+        const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        const setVal  = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+
+        setVal("fullName", me.full_name);
+        setVal("username", me.username);
+        setVal("email", me.email);
+        setVal("contact", me.contact);
+        setVal("position", me.position);
+        setVal("department", APP_SETTINGS.department);
+        if (window.setProfileAvatar) setProfileAvatar(me.avatar || null);
+
+        setText("profileName", name);
+        setText("profileHeaderName", name);
+        setText("profileHeaderRole", roleName);
+        setText("profileRole", ({ admin: "Admin", inventory_manager: "Inventory Manager", staff: "Staff" })[me.role] || "Staff");
+        setText("accountRole", roleName);
+
+        const icon = document.getElementById("profileRoleIcon");
+        if (icon) icon.style.display = "none";   // salita na ang ipinapakita, hindi icon
+
+        setText("accountCreated", me.created_at ? fmtDate(new Date(me.created_at), true) : "—");
+        setText("lastLogin", me.last_login
+            ? fmtDate(new Date(me.last_login), true) + ", " +
+              new Date(me.last_login).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+            : "First login");
+
+        if (me.role !== "admin") {
+            document.querySelectorAll(".admin-users-link").forEach(el => el.remove());
+        }
+    });
+</script>
+
+
+<script src="app.js"></script>
+<div class="assistant-widget">
+    <section id="assistantPanel" class="panel assistant-panel" aria-labelledby="assistantTitle" hidden>
+        <div class="assistant-header">
+            <div class="assistant-avatar" aria-hidden="true"><img src="images/AI.png" alt="MedAssist AI" style="width:100%;height:100%;object-fit:contain;"></div>
+            <div class="assistant-heading">
+                <h2 id="assistantTitle">MedAssist</h2>
+                <span>AI Inventory Assistant ng Sta. Elena District Hospital</span>
+            </div>
+            <button type="button" id="assistantRefresh" class="assistant-icon-button" aria-label="Refresh inventory data" title="Refresh inventory data">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button type="button" id="assistantClose" class="assistant-icon-button" aria-label="Close chat" title="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers are based on the inventory data in this system.</p>
+        <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="assistant-message assistant-message-bot">Hi! I'm MedAssist. Ask me about stock levels, expiring items, or say 'add' / 'release' to manage inventory.</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-assistant-prompt="Which items are low stock?">Low stock</button>
+            <button type="button" data-assistant-prompt="Which items are expiring soon?">Expiring soon</button>
+            <button type="button" data-assistant-prompt="How many items are out of stock?">Out of stock</button>
+        </div>
+        <form id="assistantForm" class="assistant-form">
+            <label class="sr-only" for="assistantInput">Ask about inventory</label>
+            <input id="assistantInput" type="text" maxlength="200" autocomplete="off" placeholder="Ask about your inventory..." required>
+            <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+    <button type="button" id="assistantToggle" class="assistant-launcher" aria-label="Open MedAssist, AI Inventory Assistant" aria-expanded="false" aria-controls="assistantPanel">
+        <img src="images/AI.png" alt="MedAssist AI" aria-hidden="true" class="launcher-robot-img">
+        <span class="assistant-online-dot" aria-hidden="true"></span>
+    </button>
+</div>
+</body>
+</html>

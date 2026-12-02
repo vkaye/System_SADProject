@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Sta. Elena District Hospital</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/hospital-logo.png">
+
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="date.css">
+    <link rel="stylesheet" href="responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="access-control.js"></script>
+    <script src="responsive.js"></script>
+
+    <style>
+        /* =========================================================
+           BASE
+        ========================================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7f6;
+            color: #202428;
+        }
+
+        button, input, select { font-family: inherit; }
+
+        /* =========================================================
+           HOSPITAL HEADER
+        ========================================================= */
+        .hospital-header {
+            height: 105px;
+            background: linear-gradient(135deg, #087a3d, #14934d);
+            border-bottom: 5px solid #f5b719;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 0 40px;
+            z-index: 1000;
+        }
+
+        .hospital-brand { display: flex; align-items: center; gap: 25px; }
+
+        .hospital-logo {
+            width: 105px; height: 105px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .hospital-title h1 { color: white; font-size: 38px; font-weight: 700; margin-bottom: 5px; }
+        .hospital-title p  { color: #ffc21c; font-size: 20px; font-weight: 500; }
+
+        .header-right {
+            display: flex; flex-direction: column;
+            align-items: flex-end; justify-content: center;
+            gap: 7px; color: white; text-align: right;
+            margin-left: auto;
+        }
+
+        .profile { display: flex; align-items: center; gap: 8px; color: white; font-size: 14px; font-weight: 600; }
+        .profile i { color: white; font-size: 30px; }
+
+        /* =========================================================
+           MAIN LAYOUT
+        ========================================================= */
+        .main-layout {
+            display: flex;
+            min-height: calc(100vh - 105px);
+            padding-top: 105px;
+        }
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid #e0e5e2;
+            display: flex;
+            flex-direction: column;
+            padding: 22px 15px;
+            flex-shrink: 0;
+            position: fixed;
+            top: 105px; left: 0; bottom: 0;
+            height: calc(100vh - 105px);
+            overflow: hidden;
+            z-index: 900;
+        }
+
+        .sidebar-section { margin-bottom: 22px; }
+
+        .sidebar-title {
+            font-size: 11px; font-weight: 700;
+            color: #7b8580; letter-spacing: 0.8px;
+            padding: 0 13px 8px;
+        }
+
+        .sidebar-link {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none; color: #202428;
+            padding: 12px 13px; border-radius: 7px;
+            margin-bottom: 4px; font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .sidebar-link i { width: 20px; text-align: center; font-size: 16px; }
+        .sidebar-link:hover { background: #eef8f1; color: #087a3d; }
+        .sidebar-link.active { background: #087a3d; color: white; font-weight: 600; }
+
+        .sidebar-bottom {
+            margin-top: auto; padding-top: 15px;
+            padding-bottom: 25px;
+            border-top: 1px solid #e4e8e5;
+        }
+
+        .sidebar-logout {
+            width: 100%; border: none; background: white; color: #202428;
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 13px; border-radius: 7px;
+            cursor: pointer; font-size: 14px; text-align: left;
+            transition: 0.2s;
+        }
+
+        .sidebar-logout:hover { background: #fff1f1; color: #c62828; }
+
+        /* =========================================================
+           MAIN CONTENT
+        ========================================================= */
+        .content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+            padding-left: 50px;
+            min-width: 0;
+        }
+
+        /* =========================================================
+           PAGE HEADER
+        ========================================================= */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 { font-size: 28px; margin-bottom: 5px; }
+        .page-header p  { color: #667085; font-size: 14px; }
+
+        /* =========================================================
+           STATS CARDS
+        ========================================================= */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #dce2df;
+            border-radius: 10px;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 50px; height: 50px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.blue   { background: #eff4ff; color: #3b6bdc; }
+        .stat-icon.green  { background: #eef8f1; color: #087a3d; }
+        .stat-icon.purple { background: #f4eeff; color: #7c3aed; }
+        .stat-icon.orange { background: #fff3e5; color: #e48b00; }
+
+        .stat-info { display: flex; flex-direction: column; }
+        .stat-info span  { font-size: 13px; color: #667085; margin-bottom: 2px; }
+        .stat-info strong { font-size: 30px; font-weight: 700; color: #202428; line-height: 1; }
+        .stat-info small { font-size: 11px; color: #9aa0a6; margin-top: 3px; }
+
+        /* =========================================================
+           REPORT SECTION CARD
+        ========================================================= */
+        .report-card {
+            background: white;
+            border: 1px solid #dce2df;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .report-card-header {
+            padding: 16px 22px;
+            border-bottom: 1px solid #e8ecea;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .report-card-header h3 { font-size: 17px; font-weight: 700; color: #202428; flex-shrink: 0; }
+        .report-card-header p  { font-size: 13px; color: #667085; margin-top: 2px; }
+
+        /* Search + date filter on ONE straight line */
+        .header-controls {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            flex-wrap: nowrap;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            flex-shrink: 1;
+        }
+
+        .search-box i {
+            position: absolute; left: 10px; top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6; font-size: 12px;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            height: 36px;
+            border: 1px solid #ccd3cf;
+            border-radius: 7px;
+            padding: 0 12px 0 30px;
+            font-size: 13px;
+            color: #202428;
+            background: white;
+            outline: none;
+            width: clamp(120px, 20vw, 220px);
+        }
+
+        .search-box input::placeholder { color: #aab4ae; }
+        .search-box input:focus { border-color: #087a3d; }
+
+        .date-filter-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .date-filter-box i {
+            position: absolute; left: 10px; top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6; font-size: 12px;
+            pointer-events: none;
+        }
+
+        .date-filter-box select {
+            height: 36px;
+            border: 1px solid #ccd3cf;
+            border-radius: 7px;
+            padding: 0 30px 0 30px;
+            font-size: 13px;
+            color: #202428;
+            background: white;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            min-width: 100px;
+            max-width: 150px;
+        }
+
+        .date-filter-box select:focus { border-color: #087a3d; }
+
+        .date-filter-box::after {
+            content: "\f078";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute; right: 10px; top: 50%;
+            transform: translateY(-50%);
+            color: #9aa0a6; font-size: 10px;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           TABLE
+        ========================================================= */
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th {
+            background: white;
+            color: #087a3d;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid #e0e4e2;
+            white-space: nowrap;
+        }
+
+        table td {
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #edf0ee;
+            color: #303633;
+            vertical-align: middle;
+        }
+
+        table tbody tr:last-child td { border-bottom: none; }
+        table tbody tr:hover { background: #fafcfb; }
+
+        /* Report type badge */
+        .type-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .type-inventory  { background: #e8f3ff; color: #2563eb; }
+        .type-expiration { background: #fff3e0; color: #c2770a; }
+        .type-stockout   { background: #fce8ff; color: #8b2fc9; }
+        .type-movement   { background: #e6f9f0; color: #087a3d; }
+
+        /* PDF link */
+        .pdf-link {
+            display: inline-flex; align-items: center; gap: 5px;
+            color: #e53935; font-size: 13px; font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            background: none; border: none;
+            padding: 0;
+        }
+
+        .pdf-link:hover { text-decoration: underline; }
+        .pdf-link i { font-size: 16px; }
+
+        /* Action buttons */
+        .action-btns { display: flex; gap: 8px; align-items: center; }
+
+        .btn-view-report {
+            display: inline-flex; align-items: center; gap: 6px;
+            height: 34px; padding: 0 14px;
+            border-radius: 6px; border: none;
+            background: #2563eb; color: white;
+            font-size: 12px; font-weight: 600;
+            cursor: pointer; white-space: nowrap;
+            transition: background 0.15s;
+        }
+
+        .btn-view-report:hover { background: #1d4ed8; }
+        .btn-view-report.downloaded { background: #087a3d; }
+        .btn-view-report.downloaded:hover { background: #05652f; }
+
+        .btn-download-report {
+            display: inline-flex; align-items: center; gap: 6px;
+            height: 34px; padding: 0 14px;
+            border-radius: 6px; border: none;
+            background: #087a3d; color: white;
+            font-size: 12px; font-weight: 600;
+            cursor: pointer; white-space: nowrap;
+            transition: background 0.15s;
+        }
+
+        .btn-download-report:hover { background: #05652f; }
+
+        .btn-delete-report {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 12px;
+            border: 0;
+            border-radius: 7px;
+            background: #c52e26;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-delete-report:hover { background: #a5241e; }
+
+        /* Pagination */
+        .pagination-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-top: 1px solid #e8ecea;
+            font-size: 13px;
+            color: #667085;
+        }
+
+        .pagination-row .showing { font-size: 13px; color: #667085; }
+
+        .pagination-btns { display: flex; gap: 6px; align-items: center; }
+
+        .page-btn {
+            width: 34px; height: 34px;
+            border-radius: 6px;
+            border: 1px solid #dce2df;
+            background: white; color: #202428;
+            font-size: 13px; font-weight: 600;
+            cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            transition: 0.15s;
+        }
+
+        .page-btn:hover:not(:disabled) { background: #eef8f1; border-color: #087a3d; color: #087a3d; }
+        .page-btn.active { background: #087a3d; border-color: #087a3d; color: white; }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Loading / empty */
+        .empty-row td {
+            text-align: center;
+            padding: 40px 20px;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           VIEW MODAL
+        ========================================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed; inset: 0;
+            z-index: 10000;
+            background: rgba(15, 23, 20, 0.45);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-backdrop.show { display: flex; }
+
+        .modal-box {
+            background: white;
+            border-radius: 12px;
+            width: min(1100px, calc(100% - 32px));
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 22px;
+            border-bottom: 1px solid #e8ecea;
+        }
+
+        .modal-header h3 { font-size: 17px; font-weight: 700; }
+
+        .modal-close {
+            width: 34px; height: 34px; border-radius: 7px;
+            border: 1px solid #e0e4e2;
+            background: white; cursor: pointer; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            color: #667085;
+            transition: 0.15s;
+        }
+
+        .modal-close:hover { background: #f1f3f2; }
+
+        .modal-body {
+            overflow-y: auto;
+            padding: 22px;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 14px 22px;
+            border-top: 1px solid #e8ecea;
+            display: flex; justify-content: flex-end; gap: 10px;
+        }
+
+        .modal-footer button {
+            height: 38px; padding: 0 18px;
+            border-radius: 7px; border: 1px solid #dce2df;
+            font-size: 13px; font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-modal-close { background: white; color: #202428; }
+        .btn-modal-close:hover { background: #f1f3f2; }
+
+        .btn-modal-download { background: #087a3d; color: white; border-color: #087a3d; }
+        .btn-modal-download:hover { background: #05652f; }
+
+        /* Modal report preview */
+        .report-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item { display: flex; flex-direction: column; gap: 3px; }
+        .meta-item span { font-size: 11px; color: #667085; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .meta-item strong { font-size: 14px; color: #202428; }
+
+        .report-pdf-section { margin: 20px 0 0; }
+        .report-pdf-section h4 {
+            color: #087a3d;
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            padding-bottom: 7px;
+            border-bottom: 2px solid #087a3d;
+        }
+
+        .report-preview-table-wrap { width: 100%; overflow-x: auto; }
+
+        .report-preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            color: #303438;
+        }
+
+        .report-preview-table th {
+            background: #087a3d;
+            color: white;
+            padding: 8px 9px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1px solid #d5ddd8;
+        }
+
+        .report-preview-table td {
+            padding: 7px 9px;
+            border: 1px solid #dce2df;
+        }
+
+        .report-preview-table tbody tr:nth-child(odd) { background: #f3f6f4; }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 1100px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 900px) {
+            /* On mobile/tablet, sidebar becomes a drawer (responsive.css).
+               Reset layout so content fills the full width. */
+            .main-layout {
+                padding-top: 72px !important;
+                min-height: calc(100dvh - 72px) !important;
+            }
+            .content {
+                margin-left: 0 !important;
+                padding: 16px !important;
+                width: 100% !important;
+            }
+            .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            /* Keep the search full-width and place the two filters side by side. */
+            .report-card-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 14px 16px;
+            }
+            .header-controls {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: center;
+                width: 100%;
+                gap: 8px;
+            }
+            .search-box { grid-column: 1 / -1; width: 100%; }
+            .search-box input { width: 100%; box-sizing: border-box; }
+            .date-filter-box { width: 100%; }
+            .date-filter-box select {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+                box-sizing: border-box;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: 1fr; }
+            .content { padding: 12px !important; }
+        }
+
+        @media (max-width: 480px) {
+            .header-controls {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .search-box {
+                grid-column: 1 / -1;
+            }
+        }
+    
+        /* ---- Item Movement Ranking (graph) ---- */
+        .rank-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 10px; }
+        .rank-head p { font-size:12px; font-weight:700; color:#087a3d; margin:0; }
+        .rank-toggle { display:inline-flex; border:1px solid #cfd6d2; border-radius:8px; overflow:hidden; }
+        .rank-toggle button { border:0; background:#fff; padding:6px 12px; font-size:12px; cursor:pointer; color:#4a5056; }
+        .rank-toggle button.active { background:#087a3d; color:#fff; }
+        .rank-chart { display:flex; flex-direction:column; gap:10px; }
+        .rank-row { display:grid; grid-template-columns:28px minmax(120px,1.3fr) minmax(100px,2.2fr) 100px 130px; align-items:center; gap:12px; }
+        .rank-no { width:26px; height:26px; border-radius:50%; background:#eef3f0; color:#087a3d; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+        .rank-name strong { display:block; font-size:13px; color:#202428; }
+        .rank-name small, .rank-qty small { color:#73787d; font-size:11px; font-weight:400; }
+        .rank-track { height:14px; background:#eef1ef; border-radius:8px; overflow:hidden; }
+        .rank-fill { height:100%; border-radius:8px; }
+        .rank-fill.fast, .rank-dot.fast, .rank-badge.fast { background:#087a3d; }
+        .rank-fill.moderate, .rank-dot.moderate, .rank-badge.moderate { background:#f5b719; }
+        .rank-fill.slow, .rank-dot.slow, .rank-badge.slow { background:#e0782f; }
+        .rank-fill.none, .rank-dot.none, .rank-badge.none { background:#a9b0ad; }
+        .rank-qty { font-size:13px; font-weight:700; text-align:right; }
+        .rank-rating { display:flex; flex-direction:column; gap:3px; }
+        .rank-badge { align-self:flex-start; color:#fff; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; text-transform:uppercase; }
+        .rank-badge.moderate { color:#3d2d00; }
+        .rank-key { display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; padding-top:10px; border-top:1px solid #e0e4e2; font-size:12px; color:#4a5056; }
+        .rank-key span { display:inline-flex; align-items:center; gap:6px; }
+        .rank-dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+        .rank-note { margin-top:8px; font-size:11px; color:#73787d; }
+        .rank-empty { padding:22px; text-align:center; color:#73787d; font-size:13px; }
+        @media (max-width:800px) {
+            .rank-row { grid-template-columns:26px 1fr auto; row-gap:6px; }
+            .rank-track { grid-column:2 / 4; order:4; }
+            .rank-rating { grid-column:2 / 4; order:5; flex-direction:row; align-items:center; gap:8px; }
+        }
+    
+        .donut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .donut-card { border: 1px solid #e0e4e2; border-radius: 10px; padding: 14px 16px; }
+        .donut-card h4 { font-size: 13px; margin: 0 0 2px; color: #202428; }
+        .donut-sub { font-size: 11px; color: #73787d; margin-bottom: 12px; }
+        .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .donut-chart { position: relative; width: 170px; height: 170px; flex-shrink: 0; }
+        .donut-chart svg { width: 100%; height: 100%; display: block; }
+        .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 34px; }
+        .donut-center strong { font-size: 12px; line-height: 1.2; color: #202428; }
+        .donut-center span { font-size: 10px; color: #73787d; margin-top: 2px; }
+        .donut-legend { flex: 1; min-width: 210px; display: flex; flex-direction: column; gap: 12px; }
+        .donut-legend-row { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 4px 8px; }
+        .donut-legend-row .rank-badge { grid-column: 2 / 4; }
+        .donut-legend-name strong { display: block; font-size: 12px; color: #202428; }
+        .donut-legend-name small { display: block; font-size: 11px; color: #73787d; }
+        .donut-legend-val { font-size: 13px; font-weight: 700; text-align: right; }
+        .donut-legend-val small { font-size: 11px; font-weight: 400; color: #73787d; }
+        @media (max-width: 900px) { .donut-grid { grid-template-columns: 1fr; } }
+                    .remarks-box { background:#fffbea; border:1px solid #f3e1a0; border-radius:8px; padding:10px 14px; margin:14px 0; }
+        .remarks-box span { font-size:11px; font-weight:700; color:#9a7000; text-transform:uppercase; }
+        .remarks-box p { font-size:13px; margin:4px 0 0; white-space:pre-wrap; color:#202428; }
+            .edited-note { background:#eef6ff; border:1px solid #c9def5; color:#1f4f86; border-radius:8px; padding:8px 12px; margin:12px 0; font-size:12px; }
+    
+        /* Most used item per month (vertical bar graph) */
+        .mt-chart { display: flex; gap: 14px; align-items: flex-end; overflow-x: auto; padding: 6px 4px 2px; }
+        .mt-col { flex: 1; min-width: 76px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .mt-val { font-size: 12px; font-weight: 700; color: #202428; min-height: 16px; }
+        .mt-bar-wrap { height: 180px; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #cfd6d2; }
+        .mt-bar { width: 60%; max-width: 54px; background: #087a3d; border-radius: 6px 6px 0 0; }
+        .mt-month { font-size: 12px; font-weight: 600; color: #202428; margin-top: 2px; }
+        .mt-name { font-size: 11px; color: #4a5056; text-align: center; line-height: 1.25; max-width: 100%; word-break: break-word; }
+            
+        .mt-tag { font-size: 10px; font-weight: 700; color: #9a7000; min-height: 12px; text-transform: uppercase; }
+        .mt-bar.mt-peak { background: #f5b719; }
+            
+        /* Medicines released by month / by day */
+        .up-wrap { max-height: 340px; overflow: auto; border: 1px solid #e0e4e2; border-radius: 8px; }
+        .up-group + .up-group { border-top: 1px solid #e0e4e2; }
+        .up-head { display: flex; justify-content: space-between; align-items: center; background: #f1f6f3; padding: 8px 12px; font-size: 12px; position: sticky; top: 0; z-index: 1; }
+        .up-head span { color: #087a3d; font-weight: 700; }
+        .up-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .up-table td { padding: 6px 12px; border-bottom: 1px solid #f0f2f1; }
+        .up-qty { text-align: right; font-weight: 700; white-space: nowrap; }
+        .up-n { text-align: right; color: #73787d; width: 90px; white-space: nowrap; }
+            
+        /* Not yet downloaded / Downloaded choices */
+        .dl-tabs { display:flex; gap:6px; padding:0 22px; border-bottom:1px solid #e8ecea; background:#fff; }
+        .dl-tab { border:0; background:transparent; padding:13px 16px; font-size:13px; font-weight:600; color:#667085;
+                  cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-1px; display:inline-flex; align-items:center; gap:8px; }
+        .dl-tab:hover { color:#202428; }
+        .dl-tab span { background:#eef1ef; color:#4a5056; border-radius:10px; padding:1px 8px; font-size:11px; }
+        .dl-tab.active { color:#087a3d; border-bottom-color:#087a3d; }
+        .dl-tab.active span { background:#087a3d; color:#fff; }
+    
+        /* ---- Minimal movement graphs ---- */
+        .mv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; }
+        .mv-card { border: 1px solid #e8ecea; border-radius: 10px; padding: 12px 14px; }
+        .mv-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: #4a5056; margin-bottom: 10px; }
+        .mv-key { display: inline-flex; gap: 12px; font-size: 11px; font-weight: 400; color: #73787d; }
+        .mv-key span { display: inline-flex; align-items: center; gap: 4px; }
+        .mv-donuts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .rk { display: grid; grid-template-columns: minmax(70px, 1fr) 1.6fr 40px; gap: 10px; align-items: center; padding: 6px 0; }
+        .rk-name { font-size: 12px; color: #202428; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rk-track { height: 6px; background: #eef1ef; border-radius: 4px; overflow: hidden; }
+        .rk-fill { height: 100%; border-radius: 4px; }
+        .rk-fill.fast { background: #087a3d; }
+        .rk-fill.slow { background: #e0782f; }
+        .rk-qty { font-size: 12px; font-weight: 600; text-align: right; color: #202428; }
+        .dn-card { min-width: 0; }
+        .dn-title { font-size: 11px; color: #73787d; margin-bottom: 8px; text-align: center; }
+        .dn { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .dn-chart { position: relative; width: 92px; height: 92px; }
+        .dn-chart svg { width: 100%; height: 100%; display: block; }
+        .dn-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #202428; }
+        .dn-legend { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+        .dn-row { display: grid; grid-template-columns: 8px 1fr auto; gap: 6px; align-items: center; font-size: 11px; color: #4a5056; }
+        .dn-row b { font-weight: 600; color: #202428; }
+        .dn-row .rank-dot { width: 8px; height: 8px; }
+        .mt-bar-wrap { height: 130px; }
+        @media (max-width: 900px) { .mv-grid { grid-template-columns: 1fr; } }
+            
+        /* Stock used per month + medicines released, side by side */
+        .mv-grid.one { grid-template-columns: 1fr; }
+        .mv-select { padding: 4px 8px; border: 1px solid #cfd6d2; border-radius: 6px; font-size: 11px; background: #fff; color: #4a5056; }
+        .mv-card .mt-chart { gap: 8px; }
+        .mv-card .mt-col { min-width: 44px; }
+        .mv-card .mt-val { font-size: 11px; }
+        .mv-card .mt-month { font-size: 11px; text-align: center; line-height: 1.2; }
+        .mv-card .mt-name { font-size: 10px; }
+        .mv-card .up-wrap { max-height: 250px; }
+                    .period-badge { display:inline-block; margin-left:4px; padding:2px 8px; border-radius:10px; background:#eef1ef; color:#4a5056; font-size:10px; font-weight:700; text-transform:capitalize; }
+    
+        /* weekly / monthly: one bar per day */
+        .mv-card .mt-dense { gap: 3px; }
+        .mv-card .mt-dense .mt-col { min-width: 18px; }
+        .mv-card .mt-dense .mt-val, .mv-card .mt-dense .mt-month { font-size: 9px; }
+        .mv-card .mt-dense .mt-name { display: none; }
+            </style>
+    <link rel="stylesheet" href="dashboard_style.css">
+</head>
+
+<body>
+
+<!-- ==================================================
+     HOSPITAL HEADER
+================================================== -->
+<header class="hospital-header">
+    <div class="hospital-brand">
+        <img src="images/hospital-logo.png"
+             onerror="this.style.display='none'"
+             alt="Sta. Elena District Hospital Logo"
+             class="hospital-logo">
+        <div class="hospital-title">
+            <h1>Sta. Elena District Hospital</h1>
+            <p>Digital Inventory Management System</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <div class="profile">
+            <div class="profile-picture">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="profile-information">
+                <strong id="profileName">�</strong>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<!-- ==================================================
+     MAIN LAYOUT
+================================================== -->
+<div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">MAIN</div>
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="inventory.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Inventory</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">INVENTORY MANAGEMENT</div>
+            <a href="stockout.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Stock Out</span>
+            </a>
+            <a href="expiring.html" class="sidebar-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Alerts</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">MONITORING</div>
+            <a href="admin-report.html" class="sidebar-link active">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">SYSTEM</div>
+            <a href="myprofile.html" class="sidebar-link">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>My Profile</span>
+            </a>
+            <a href="user.html" class="sidebar-link admin-users-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="settings.html" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-logout" id="sidebarLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <div>
+                <h2>Reports</h2>
+                <p>View and manage generated inventory reports.</p>
+            </div>
+        </div>
+
+        <!-- REPORTS TABLE CARD -->
+        <div class="report-card">
+
+            <div class="report-card-header">
+                <div>
+                    <h3>Generated Reports</h3>
+                </div>
+                <div class="header-controls">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Search report name...">
+                    </div>
+                    <div class="date-filter-box">
+                        <i class="fa-regular fa-calendar"></i>
+                        <select id="dateFilter">
+                            <option value="">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="this_week">This Week</option>
+                            <option value="this_month">This Month</option>
+                            <option value="last_month">Last Month</option>
+                        </select>
+                    </div>
+                    <div class="date-filter-box">
+                        <i class="fa-solid fa-arrow-down-a-z"></i>
+                        <select id="reportSort">
+                            <option value="asc">Sort A–Z</option>
+                            <option value="desc">Sort Z–A</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dl-tabs" role="tablist" aria-label="Report download status">
+                <button type="button" class="dl-tab active" data-dl="pending" role="tab" aria-selected="true">
+                    <i class="fa-solid fa-hourglass-half"></i> Not Yet Downloaded <span id="countPending">0</span>
+                </button>
+                <button type="button" class="dl-tab" data-dl="done" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-circle-check"></i> Downloaded <span id="countDone">0</span>
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Report Name</th>
+                            <th>Report Type</th>
+                            <th>Date Generated</th>
+                            <th>Generated By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <tr class="empty-row">
+                            <td colspan="7">
+                                <i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;color:#087a3d;"></i>
+                                Loading reports�
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-row">
+                <span class="showing" id="showingText">�</span>
+                <div class="pagination-btns" id="paginationBtns"></div>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+
+<!-- ==================================================
+     VIEW REPORT MODAL
+================================================== -->
+<div class="modal-backdrop" id="viewModal" aria-hidden="true" role="dialog">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Report Details</h3>
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- filled by JS -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-close" id="modalCancelBtn">Close</button>
+            <button class="btn-modal-download" id="modalDownloadBtn">
+                <i class="fa-solid fa-download"></i> Download PDF
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+<script src="admin-report.js"></script>
+
+
+<!-- DELETE REPORT CONFIRM MODAL -->
+<div id="deleteReportModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;width:min(400px,90%);box-shadow:0 15px 45px rgba(0,0,0,.25);overflow:hidden;font-family:Poppins,Arial,sans-serif;">
+    <div style="padding:28px 28px 0;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="width:52px;height:52px;border-radius:50%;background:#c52e261a;display:flex;align-items:center;justify-content:center;">
+        <i class="fa-solid fa-trash-can" style="font-size:22px;color:#c52e26;"></i>
+      </div>
+      <h3 style="margin:0;font-size:16px;color:#1a1a1a;text-align:center;">Delete Report</h3>
+      <p id="deleteReportMessage" style="margin:0;font-size:13px;color:#555;text-align:center;line-height:1.5;"></p>
+    </div>
+    <div style="display:flex;gap:10px;padding:20px 28px 24px;">
+      <button type="button" id="deleteReportCancel"
+        style="flex:1;background:#eef1ef;border:0;border-radius:8px;padding:11px;cursor:pointer;font-size:13px;font-weight:600;color:#444;">
+        Cancel
+      </button>
+      <button type="button" id="deleteReportConfirm"
+        style="flex:1;background:#c52e26;border:0;border-radius:8px;padding:11px;cursor:pointer;font-size:13px;font-weight:600;color:#fff;">
+        Yes, Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<div class="assistant-widget">
+    <section id="assistantPanel" class="panel assistant-panel" aria-labelledby="assistantTitle" hidden>
+        <div class="assistant-header">
+            <div class="assistant-avatar" aria-hidden="true"><img src="images/AI.png" alt="MedAssist AI" style="width:100%;height:100%;object-fit:contain;"></div>
+            <div class="assistant-heading">
+                <h2 id="assistantTitle">MedAssist</h2>
+                <span>AI Inventory Assistant ng Sta. Elena District Hospital</span>
+            </div>
+            <button type="button" id="assistantRefresh" class="assistant-icon-button" aria-label="Refresh inventory data" title="Refresh inventory data">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button type="button" id="assistantClose" class="assistant-icon-button" aria-label="Close chat" title="Close chat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="assistant-note">Answers are based on the inventory data in this system.</p>
+        <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="assistant-message assistant-message-bot">Hi! I'm MedAssist. Ask me about stock levels, expiring items, or say 'add' / 'release' to manage inventory.</div>
+        </div>
+        <div class="assistant-prompts" aria-label="Suggested questions">
+            <button type="button" data-assistant-prompt="Which items are low stock?">Low stock</button>
+            <button type="button" data-assistant-prompt="Which items are expiring soon?">Expiring soon</button>
+            <button type="button" data-assistant-prompt="How many items are out of stock?">Out of stock</button>
+        </div>
+        <form id="assistantForm" class="assistant-form">
+            <label class="sr-only" for="assistantInput">Ask about inventory</label>
+            <input id="assistantInput" type="text" maxlength="200" autocomplete="off" placeholder="Ask about your inventory..." required>
+            <button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+    <button type="button" id="assistantToggle" class="assistant-launcher" aria-label="Open MedAssist, AI Inventory Assistant" aria-expanded="false" aria-controls="assistantPanel">
+        <img src="images/AI.png" alt="MedAssist AI" aria-hidden="true" class="launcher-robot-img">
+        <span class="assistant-online-dot" aria-hidden="true"></span>
+    </button>
+</div>
+</body>
+</html>

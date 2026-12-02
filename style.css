@@ -1,0 +1,226 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; min-height: 100%; font-family: Poppins, Arial, sans-serif; }
+body { background: #f5f7f6; color: #222; }
+
+/* ==================================================
+   SHARED LANDING + LOGIN PAGE
+================================================== */
+
+.landing-page, .login-page {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.landing-background, .login-background {
+    position: absolute; inset: 0;
+    background: url("images/hospital-bg.png") center/cover no-repeat;
+    background-color: #e8ecee;
+}
+
+.landing-overlay, .login-overlay {
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,.55);
+}
+
+/* ==================================================
+   LANDING PAGE
+================================================== */
+
+.landing-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #087a3d;
+}
+
+.landing-logo {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    margin-bottom: 22px;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,.15));
+}
+
+.landing-content h1 {
+    font-size: clamp(26px, 4vw, 46px);
+    font-weight: 800;
+    color: #087a3d;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+}
+
+.inventory-link {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    color: #444; text-decoration: none; font-weight: 400;
+    font-size: clamp(15px, 2vw, 19px);
+    letter-spacing: 1px;
+}
+.subtitle-line { width: 60px; height: 2px; background: #087a3d; }
+.inventory-link:hover .subtitle-text { color: #087a3d; }
+
+
+/* ==================================================
+   LOGIN PAGE
+================================================== */
+
+/* Wrapper — logo floats above the card */
+.login-card-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo — bottom half overlaps into the card */
+.login-logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -65px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.18));
+}
+
+.login-card {
+    width: min(430px, calc(100% - 32px));
+    padding: 80px 32px 34px;
+    background: rgba(255,255,255,.97);
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.22);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.login-card h1 { color: #087a3d; font-size: 25px; margin-bottom: 5px; }
+.login-card h2 { color: #666; font-size: 15px; font-weight: 500; margin-bottom: 25px; }
+
+.input-container {
+    position: relative; display: flex; align-items: center; margin-bottom: 14px;
+}
+.input-container input {
+    width: 100%; height: 46px; border: 1px solid #dfe4e1; border-radius: 8px;
+    padding: 0 44px; font-family: inherit; outline: none;
+}
+.input-container input:focus { border-color: #07803f; box-shadow: 0 0 0 3px rgba(7,128,63,.1); }
+.input-icon { position: absolute; left: 15px; color: #7a8184; }
+.password-toggle {
+    position: absolute; right: 10px; border: 0; background: transparent;
+    color: #6b7174; cursor: pointer; padding: 7px;
+}
+.login-button {
+    width: 100%; height: 46px; border: 0; border-radius: 8px;
+    background: #07803f; color: #fff; font-weight: 600; cursor: pointer;
+}
+.login-button:hover { background: #066d35; }
+.forgot-password { display: inline-block; margin-top: 15px; color: #087a3d; font-size: 13px; text-decoration: none; }
+.forgot-password:hover { text-decoration: underline; }
+.login-error { color: #c52e26; font-size: 12px; margin: -4px 0 12px; display: none; }
+
+/* ==================================================
+   TOAST — CENTERED (login / landing)
+================================================== */
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.85);
+    z-index: 99999;
+    background: #252a2d;
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.28);
+    font-size: 14px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    min-width: 240px;
+    max-width: 380px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* Refined, high-contrast hospital sign-in and landing pages. */
+.landing-background {
+    background-color: #dce8df;
+}
+
+.login-background {
+    background-color: transparent;
+}
+
+.landing-overlay {
+    background: linear-gradient(135deg, rgba(7, 42, 27, .58), rgba(7, 91, 52, .34));
+}
+
+.login-overlay {
+    background: transparent;
+}
+
+.landing-content {
+    color: #fff;
+}
+
+.landing-content h1 {
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .28);
+}
+
+.inventory-link {
+    color: rgba(255, 255, 255, .92);
+}
+
+.subtitle-line {
+    background: #e8bd4a;
+}
+
+.login-card {
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 18px;
+    box-shadow: 0 22px 65px rgba(8, 35, 22, .3);
+}
+
+.input-container input {
+    background: #fbfdfb;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.input-container input:focus {
+    border-color: #087a3d;
+    box-shadow: 0 0 0 4px rgba(7, 128, 63, .12);
+}
+
+.login-button {
+    box-shadow: 0 4px 10px rgba(7, 128, 63, .18);
+    transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 16px rgba(7, 128, 63, .24);
+}
+
+/* ==================================================
+   RESPONSIVE — login / forgot / reset pages
+================================================== */
+@media (max-width: 480px) {
+    html, body { overflow-x: hidden; }
+    .landing-logo { width: 180px; height: 180px; }
+    .landing-content h1 { font-size: clamp(20px, 6vw, 30px); }
+    .login-card { padding: 72px 20px 28px; }
+    .login-logo { width: 108px; height: 108px; margin-bottom: -54px; }
+    .login-card h1 { font-size: 20px; }
+    .login-card h2 { font-size: 13px; }
+    .input-container input { font-size: 16px !important; } /* prevent iOS zoom */
+    .login-button { font-size: 15px; }
+    /* fp-card / reset-card if present */
+    .fp-card, .reset-card { width: calc(100% - 24px) !important; padding: 28px 18px !important; }
+}

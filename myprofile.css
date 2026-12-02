@@ -1,0 +1,1141 @@
+﻿/* ================================================== 
+   GLOBAL 
+================================================== */ 
+ 
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+ 
+body { 
+    font-family: Arial, Helvetica, sans-serif; 
+    background: #f4f6f5; 
+    color: #202428; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+} 
+ 
+ 
+/* ==================================================
+   HOSPITAL HEADER — aligned to header.css standard
+================================================== */
+
+.hospital-header {
+    height: 105px;
+    background: linear-gradient(135deg, #087a3d, #14934d);
+    border-bottom: 5px solid #f5b719;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.hospital-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hospital-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.hospital-title h1 {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.hospital-title p {
+    color: #ffc21c;
+    font-size: 14px;
+    font-weight: 500;
+} 
+ 
+ 
+/* ================================================== 
+   HEADER RIGHT 
+================================================== */ 
+ 
+.header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+} 
+ 
+.profile-header { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: white; 
+    font-size: 14px; 
+    font-weight: 600; 
+    text-align: left; 
+} 
+ 
+.profile-header-info { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 2px; 
+    align-items: flex-start; 
+} 
+ 
+.profile-header-info small { 
+    color: rgba(255, 255, 255, 0.75); 
+    font-size: 11px; 
+    font-weight: 400; 
+} 
+ 
+.profile-header i { 
+    width: 48px; 
+    height: 48px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 50%; 
+    background: rgba(255, 255, 255, 0.88); 
+    color: #087a3d; 
+    font-size: 22px; 
+    flex-shrink: 0; 
+} 
+ 
+.header-date { 
+    display: flex; 
+    align-items: center; 
+    gap: 7px; 
+    background: white; 
+    border-radius: 6px; 
+    padding: 0 12px; 
+    height: 30px; 
+    font-size: 12px; 
+    color: #333; 
+} 
+ 
+.header-date i { 
+    color: #444; 
+    font-size: 13px; 
+} 
+ 
+ 
+/* ================================================== 
+   MAIN LAYOUT 
+================================================== */ 
+ 
+.main-layout { 
+    display: flex; 
+    flex: 1; 
+    min-height: 0; 
+    padding-top: 105px; 
+} 
+ 
+ 
+/* ================================================== 
+   SIDEBAR 
+================================================== */ 
+ 
+.sidebar { 
+    width: 250px; 
+    background: white; 
+    border-right: 1px solid #e0e5e2; 
+    display: flex; 
+    flex-direction: column; 
+    padding: 22px 15px; 
+    flex-shrink: 0; 
+} 
+ 
+.sidebar-section { margin-bottom: 22px; } 
+ 
+.sidebar-title { 
+    font-size: 11px; 
+    font-weight: 700; 
+    color: #7b8580; 
+    letter-spacing: 0.8px; 
+    padding: 0 13px 8px; 
+} 
+ 
+.sidebar-link { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    text-decoration: none; 
+    color: #202428; 
+    padding: 12px 13px; 
+    border-radius: 7px; 
+    margin-bottom: 4px; 
+    font-size: 14px; 
+    transition: 0.2s ease; 
+} 
+ 
+.sidebar-link i { width: 20px; text-align: center; font-size: 16px; } 
+.sidebar-link:hover { background: #eef8f1; color: #087a3d; } 
+.sidebar-link.active { background: #087a3d; color: white; font-weight: 600; } 
+ 
+.sidebar-bottom { 
+    margin-top: auto; 
+    padding-top: 15px; 
+    border-top: 1px solid #e4e8e5; 
+} 
+ 
+.sidebar-logout { 
+    width: 100%; 
+    border: none; 
+    background: white; 
+    color: #202428; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 12px 13px; 
+    border-radius: 7px; 
+    cursor: pointer; 
+    font-size: 14px; 
+    text-align: left; 
+    transition: 0.2s; 
+} 
+ 
+.sidebar-logout:hover { background: #fff1f1; color: #c62828; } 
+ 
+ 
+/* ================================================== 
+   SIDEBAR FIXED 
+================================================== */ 
+ 
+.sidebar { 
+    position: fixed; 
+    top: 105px; 
+    left: 0; 
+    height: calc(100vh - 105px); 
+    overflow: hidden; 
+} 
+ 
+ 
+/* ================================================== 
+   (old classes kept for compatibility but overridden) 
+================================================== */ 
+ 
+.sidebar-nav { display: none; } 
+.menu-section { display: none; } 
+.menu-title { display: none; } 
+.menu-item { display: none; } 
+ 
+ 
+/* ==================================================
+   MAIN CONTENT — standard values
+================================================== */
+
+.main-content {
+    flex: 1;
+    padding: 30px 32px 50px;
+    min-width: 0;
+    margin-left: 250px;
+    min-height: calc(100vh - 105px);
+    background: #f5f7f6;
+} 
+ 
+/* ==================================================
+   PAGE HEADER — standard values
+================================================== */
+
+.page-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #202428;
+
+    margin-bottom: 4px;
+}
+
+.page-header p {
+    color: #73787d;
+
+    font-size: 13px;
+} 
+ 
+ 
+/* ================================================== 
+   PROFILE LAYOUT 
+================================================== */ 
+ 
+.profile-layout { 
+    width: 100%; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+} 
+ 
+ 
+/* ================================================== 
+   PROFILE CARD 
+================================================== */ 
+ 
+.profile-card { 
+    width: 100%; 
+ 
+    background: white; 
+ 
+    border-radius: 10px; 
+ 
+    border: 1px solid #e0e4e2; 
+ 
+    padding: 25px 30px; 
+ 
+    box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.04); 
+} 
+ 
+.profile-top { 
+    display: flex; 
+ 
+    align-items: center; 
+ 
+    gap: 20px; 
+} 
+ 
+.profile-avatar { 
+    width: 100px; 
+    height: 100px; 
+ 
+    border-radius: 50%; 
+ 
+    background: #eef8f1; 
+ 
+    border: 3px solid #d5eddd; 
+ 
+    display: flex; 
+ 
+    align-items: center; 
+ 
+    justify-content: center; 
+ 
+    color: #087a3d; 
+ 
+    font-size: 44px; 
+ 
+    flex-shrink: 0; 
+} 
+ 
+.profile-name h3 { 
+    font-size: 28px; 
+ 
+    margin-bottom: 7px; 
+} 
+ 
+.profile-name p { 
+    color: #087a3d; 
+ 
+    font-size: 13px; 
+ 
+    font-weight: 600; 
+} 
+ 
+.profile-name p i { 
+    font-size: 9px; 
+ 
+    margin-right: 4px; 
+} 
+ 
+ 
+/* ================================================== 
+   PROFILE PHOTO EDIT 
+================================================== */ 
+ 
+.profile-photo-wrapper { 
+    position: relative; 
+    width: 100px; 
+    height: 100px; 
+    flex-shrink: 0; 
+} 
+ 
+.profile-photo-wrapper .profile-avatar { 
+    width: 100px; 
+    height: 100px; 
+} 
+ 
+.profile-photo { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    border-radius: 50%; 
+} 
+ 
+.profile-photo-edit { 
+    position: absolute; 
+    right: 0; 
+    bottom: 0; 
+    width: 30px; 
+    height: 30px; 
+    border: 2px solid white; 
+    border-radius: 50%; 
+    background: #087a3d; 
+    color: white; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    font-size: 12px; 
+    transition: 0.2s; 
+} 
+ 
+.profile-photo-edit:hover { 
+    background: #05652f; 
+} 
+ 
+.profile-photo-input { 
+    display: none; 
+} 
+ 
+.profile-photo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.change-photo-btn {
+    background: white;
+    color: #087a3d;
+    border: 1px solid #087a3d;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.change-photo-btn:hover {
+    background: #087a3d;
+    color: white;
+}
+
+.remove-photo-btn {
+    background: white;
+    color: #c52e26;
+    border: 1px solid #c52e26;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: 0.2s;
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+
+.remove-photo-btn:hover {
+    background: #c52e26;
+    color: white;
+}
+
+.profile-avatar {
+    cursor: pointer;
+    position: relative;
+}
+
+.profile-avatar:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(8, 122, 61, 0.18);
+    pointer-events: none;
+} 
+ 
+ 
+/* ================================================== 
+   PROFILE ROLE 
+================================================== */ 
+ 
+.profile-role { 
+    margin-top: 20px; 
+    padding-top: 18px; 
+    border-top: 1px solid #eeeeee; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+} 
+ 
+.role-label { 
+    display: inline; 
+    font-size: 11px; 
+    font-weight: 700; 
+    color: #777; 
+    letter-spacing: 0.7px; 
+} 
+ 
+.role-badge { 
+    display: inline-flex; 
+ 
+    align-items: center; 
+ 
+    gap: 7px; 
+ 
+    background: #eef8f1; 
+ 
+    color: #087a3d; 
+ 
+    padding: 6px 12px; 
+    border-radius: 18px; 
+    font-size: 12px; 
+ 
+    font-weight: 600; 
+} 
+ 
+ 
+/* ================================================== 
+   CONTENT CARD 
+================================================== */ 
+ 
+.content-card { 
+    width: 100%; 
+ 
+    background: white; 
+ 
+    border: 1px solid #e0e4e2; 
+ 
+    border-radius: 10px; 
+ 
+    padding: 25px 30px; 
+ 
+    box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.04); 
+} 
+ 
+ 
+/* ================================================== 
+   CARD HEADER 
+================================================== */ 
+ 
+.card-header { 
+    display: flex; 
+ 
+    justify-content: space-between; 
+ 
+    align-items: center; 
+ 
+    padding-bottom: 20px; 
+ 
+    margin-bottom: 20px; 
+ 
+    border-bottom: 1px solid #eeeeee; 
+} 
+ 
+.card-header h3 { 
+    font-size: 17px; 
+ 
+    margin-bottom: 5px; 
+ 
+    display: flex; 
+ 
+    align-items: center; 
+ 
+    gap: 9px; 
+} 
+ 
+.card-header h3 i { 
+    color: #087a3d; 
+ 
+    font-size: 16px; 
+} 
+ 
+.card-header p { 
+    color: #777; 
+ 
+    font-size: 12px; 
+} 
+ 
+ 
+/* ================================================== 
+   EDIT BUTTON 
+================================================== */ 
+ 
+.edit-btn { 
+    border: 1px solid #087a3d; 
+ 
+    background: white; 
+ 
+    color: #087a3d; 
+ 
+    padding: 6px 12px; 
+    border-radius: 18px; 
+    font-size: 12px; 
+ 
+    font-weight: 600; 
+ 
+.role-badge i { 
+    font-size: 13px; 
+} 
+ 
+    cursor: pointer; 
+ 
+    display: inline-flex; 
+ 
+    align-items: center; 
+ 
+    gap: 7px; 
+ 
+    font-family: inherit; 
+} 
+ 
+.edit-btn:hover { 
+    background: #087a3d; 
+ 
+    color: white; 
+} 
+ 
+ 
+/* ==================================================
+   FORM GRID — standard gap/label/input sizes
+================================================== */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #555;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+
+    height: 36px;
+
+    border: 1px solid #d8ddda;
+
+    border-radius: 7px;
+
+    padding: 0 12px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    color: #202428;
+
+    background: #f8f9f8;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.form-group input:disabled {
+    color: #555;
+
+    cursor: not-allowed;
+}
+
+.form-group input:not(:disabled) {
+    background: white;
+
+    border-color: #087a3d;
+}
+
+.form-group input:focus {
+    box-shadow:
+        0 0 0 3px rgba(8, 122, 61, 0.10);
+} 
+ 
+ 
+/* ================================================== 
+   FORM ACTIONS 
+================================================== */ 
+ 
+.form-actions { 
+    display: none; 
+ 
+    justify-content: flex-end; 
+ 
+    gap: 10px; 
+ 
+    margin-top: 25px; 
+ 
+    padding-top: 20px; 
+ 
+    border-top: 1px solid #eeeeee; 
+} 
+ 
+.cancel-btn { 
+    background: white; 
+ 
+    border: 1px solid #ccc; 
+ 
+    color: #555; 
+ 
+    padding: 10px 17px; 
+ 
+    border-radius: 6px; 
+ 
+    cursor: pointer; 
+ 
+    font-weight: 600; 
+ 
+    font-size: 12px; 
+ 
+    font-family: inherit; 
+} 
+ 
+.cancel-btn:hover { 
+    background: #f5f5f5; 
+} 
+ 
+.save-btn { 
+    background: #087a3d; 
+ 
+    border: 1px solid #087a3d; 
+ 
+    color: white; 
+ 
+    padding: 10px 18px; 
+ 
+    border-radius: 6px; 
+ 
+    cursor: pointer; 
+ 
+    font-weight: 600; 
+ 
+    font-size: 12px; 
+ 
+    display: flex; 
+ 
+    align-items: center; 
+ 
+    gap: 7px; 
+ 
+    font-family: inherit; 
+} 
+ 
+.save-btn:hover { 
+    background: #05652f; 
+} 
+ 
+ 
+/* ================================================== 
+   ACCOUNT INFORMATION 
+================================================== */ 
+ 
+.account-info-grid { 
+    display: grid; 
+ 
+    grid-template-columns: 
+        repeat(4, minmax(0, 1fr)); 
+ 
+    gap: 15px; 
+} 
+ 
+.info-box { 
+    background: #f8faf9; 
+ 
+    border: 1px solid #e3e8e5; 
+ 
+    border-radius: 7px; 
+ 
+    padding: 15px; 
+ 
+    min-width: 0; 
+} 
+ 
+.info-label { 
+    display: block; 
+ 
+    color: #777; 
+ 
+    font-size: 11px; 
+ 
+    margin-bottom: 8px; 
+} 
+ 
+.info-box strong { 
+    display: block; 
+ 
+    font-size: 13px; 
+ 
+    color: #202428; 
+ 
+    word-break: break-word; 
+} 
+ 
+.status-active { 
+    color: #087a3d !important; 
+} 
+ 
+.status-active i { 
+    font-size: 7px; 
+ 
+    vertical-align: middle; 
+ 
+    margin-right: 4px; 
+} 
+ 
+ 
+/* ================================================== 
+   SECURITY 
+================================================== */ 
+ 
+.security-row { 
+    display: flex; 
+ 
+    align-items: center; 
+ 
+    gap: 15px; 
+ 
+    padding: 5px 0; 
+} 
+ 
+.security-icon { 
+    width: 45px; 
+    height: 45px; 
+ 
+    border-radius: 7px; 
+ 
+    background: #eef8f1; 
+ 
+    color: #087a3d; 
+ 
+    display: flex; 
+ 
+    align-items: center; 
+ 
+    justify-content: center; 
+ 
+    font-size: 17px; 
+ 
+    flex-shrink: 0; 
+} 
+ 
+.security-info { 
+    flex: 1; 
+ 
+    min-width: 0; 
+} 
+ 
+.security-info h4 { 
+    font-size: 14px; 
+ 
+    margin-bottom: 4px; 
+} 
+ 
+.security-info p { 
+    font-size: 12px; 
+ 
+    color: #777; 
+} 
+ 
+.change-password-btn { 
+    background: white; 
+ 
+    color: #087a3d; 
+ 
+    border: 1px solid #087a3d; 
+ 
+    padding: 9px 15px; 
+ 
+    border-radius: 6px; 
+ 
+    cursor: pointer; 
+ 
+    font-size: 12px; 
+ 
+    font-weight: 600; 
+ 
+    font-family: inherit; 
+ 
+    white-space: nowrap; 
+} 
+ 
+.change-password-btn:hover { 
+    background: #087a3d; 
+ 
+    color: white; 
+} 
+ 
+ 
+/* ================================================== 
+   FOOTER 
+================================================== */ 
+ 
+.footer { 
+    border-top: 1px solid #e0e5e2; 
+    background: white; 
+    padding: 15px 40px; 
+    text-align: center; 
+    color: #777; 
+    font-size: 11px; 
+    width: 100%; 
+    flex-shrink: 0; 
+} 
+ 
+ 
+/* ================================================== 
+   RESPONSIVE 
+================================================== */ 
+ 
+@media (max-width: 1100px) { 
+ 
+    .hospital-header { 
+        padding: 0 30px; 
+    } 
+ 
+    .hospital-title h1 { 
+        font-size: 32px; 
+    } 
+ 
+    .hospital-title p { 
+        font-size: 17px; 
+    } 
+ 
+    .account-info-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+ 
+    .profile-layout { 
+        max-width: 100%; 
+    } 
+} 
+ 
+ 
+/* ================================================== 
+   TABLET 
+================================================== */ 
+ 
+@media (max-width: 800px) { 
+ 
+    .hospital-header { 
+        height: auto; 
+ 
+        padding: 20px 25px; 
+ 
+        gap: 20px; 
+    } 
+ 
+    .hospital-brand { 
+        gap: 15px; 
+    } 
+ 
+    .hospital-logo { 
+        width: 75px; 
+        height: 75px; 
+    } 
+ 
+    .hospital-title h1 { 
+        font-size: 22px; 
+    } 
+ 
+    .hospital-title p { 
+        font-size: 13px; 
+    } 
+ 
+    .header-right { 
+        display: none; 
+    } 
+ 
+    .sidebar { 
+        width: 70px; 
+    } 
+ 
+    /* removed: handled by responsive.css */ 
+ 
+    .footer { 
+        margin-left: 0; 
+    } 
+ 
+    .form-grid { 
+        grid-template-columns: 1fr; 
+    } 
+} 
+ 
+ 
+/* ================================================== 
+   MOBILE 
+================================================== */ 
+ 
+@media (max-width: 650px) { 
+ 
+    .main-layout { 
+        flex-direction: column; 
+    } 
+ 
+    .sidebar { 
+        width: 70px; 
+ 
+        min-height: auto; 
+    } 
+ 
+    .sidebar-nav { 
+        display: block; 
+ 
+        padding: 12px; 
+    } 
+ 
+    /* removed: handled by responsive.css */ 
+ 
+    .profile-card, 
+    .content-card { 
+        padding: 20px; 
+    } 
+ 
+    .form-grid { 
+        grid-template-columns: 1fr; 
+    } 
+ 
+    .account-info-grid { 
+        grid-template-columns: 1fr; 
+    } 
+ 
+    .card-header { 
+        align-items: flex-start; 
+        flex-direction: column; 
+        gap: 15px; 
+    } 
+ 
+    .edit-btn { align-self: flex-start; } 
+ 
+    .security-row { 
+        align-items: flex-start; 
+        flex-wrap: wrap; 
+    } 
+ 
+    .change-password-btn { width: 100%; } 
+ 
+    .footer { margin-left: 0; } 
+ 
+    .profile-top { align-items: flex-start; } 
+ 
+    .profile-role { 
+        flex-wrap: wrap; 
+    } 
+} 
+
+
+/* Sidebar bottom logout */ 
+.sidebar-bottom { 
+    margin-top: auto; 
+    padding-top: 15px; 
+    border-top: 1px solid #e4e8e5; 
+} 
+ 
+.sidebar-logout { 
+    width: 100%; 
+    border: none; 
+    background: white; 
+    color: #202428; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 12px 13px; 
+    border-radius: 7px; 
+    cursor: pointer; 
+    font-size: 14px; 
+    text-align: left; 
+    transition: 0.2s; 
+} 
+ 
+.sidebar-logout:hover { background: #fff1f1; color: #c62828; } 
+ 
+@media (max-width: 800px) { 
+    .sidebar-logout span { display: none; } 
+    .sidebar-logout { justify-content: center; } 
+} 
+ 
+/* ================================================== 
+   SIDEBAR RESPONSIVE — icons only on small screens 
+================================================== */ 
+@media (max-width: 800px) { 
+    .sidebar { 
+        width: 70px; 
+        padding: 20px 10px; 
+    } 
+    .sidebar-title, 
+    .sidebar-link span, 
+    .sidebar-logout span { 
+        display: none; 
+    } 
+    .sidebar-link, 
+    .sidebar-logout { 
+        justify-content: center; 
+        padding: 12px; 
+    } 
+    .sidebar-link i, 
+    .sidebar-logout i { 
+        margin: 0; 
+        width: auto; 
+    } 
+    .sidebar-section { 
+        margin-bottom: 10px; 
+    } 
+}
+/* =====================================================
+   MOBILE LAYOUT FIX — overrides 105px desktop header
+   height for phone/tablet (header shrinks to 72px)
+   ===================================================== */
+@media (max-width: 900px) {
+    .body-container,
+    .main-layout,
+    .page-layout,
+    .layout-wrapper {
+        padding-top: 72px !important;
+        min-height: calc(100dvh - 72px) !important;
+    }
+    .main-content,
+    .content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 16px !important;
+    }
+}
+@media (max-width: 480px) {
+    .main-content,
+    .content {
+        padding: 12px !important;
+    }
+}
